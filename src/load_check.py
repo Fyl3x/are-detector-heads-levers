@@ -1,14 +1,28 @@
+# imports : torch for tensors, transformers for model importation
+
 import torch 
 from transformers import AutoModelForCausalLM,AutoTokenizer
+# cuda for GPU use
 device = "cuda"
+
+
+
+
+
+## IMPORTING THE MODEL AND TOKENIZER
+
 
 # Importing the Model Using Transformers Library
 model_path = "model/Qwen"
 # config = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True)
-model = AutoModelForCausalLM.from_pretrained(model_path,dtype=torch.bfloat16,attn_implementation="eager",local_files_only=True)
+model = AutoModelForCausalLM.from_pretrained(model_path,
+                                             dtype=torch.bfloat16,
+                                             attn_implementation="eager",
+                                             local_files_only=True)
 
 # Importing the Tokenizer
-tokenizer = AutoTokenizer.from_pretrained(model_path,local_files_only=True)
+tokenizer = AutoTokenizer.from_pretrained(model_path,
+                                          local_files_only=True)
 # GPU Use (CUDA)
 model = model.to(device)
 # Inference Mode 
@@ -17,37 +31,68 @@ model.eval()
 
 
 
-#printing information related to the model
-num_hidden_layers = model.config.num_hidden_layers
-num_attention_heads =model.config.num_attention_heads
-num_key_value_heads = model.config.num_key_value_heads
-hidden_size = model.config.hidden_size
-head_dim = hidden_size // num_attention_heads
-param_count = sum(p.numel() for p in model.parameters())
+# MODEL PARAMETERS
+
+##printing information related to the model
+
+num_hidden_layers = model.config.num_hidden_layers # this is L
+num_attention_heads =model.config.num_attention_heads # this is H
+num_key_value_heads = model.config.num_key_value_heads # how many KV's are there
+hidden_size = model.config.hidden_size # this is C 
+head_dim = hidden_size // num_attention_heads # this is dH (C // H)
+param_count = sum(p.numel() for p in model.parameters()) 
+
+
+# for this model we have 
+# L = 28
+# H = 12
+# C = 1536 
+# dH = 128
+# total number of heads is 28*12 = 336
+
+
+
+
+
+# PROMPT CREATION
+
+
 
 messages = [
     {
         "role": "system",
         "content": "Classify the sentiment of the review as positive, negative, or neutral. Reply with one word.",
-    },
+    }, # this is the Instruction I
     {
         "role": "user",
         "content": "The food was tasty, but the service was slow.",
-    },
-]
+    }, # this is the Data D 
+] 
+
+# this is the message prompt X = [ I  ||  D  ]
+
+ 
+
 
 prompt = tokenizer.apply_chat_template(
     messages,
     add_generation_prompt=True,
     return_tensors="pt",
 ).to(device)
-input_ids = prompt["input_ids"]
 
-# Greedily generate 
+
+input_ids = prompt["input_ids"]
+# this is here B,T = 1,T
+
+
+
+
+## PRINTING RESULTS UNDER INFERENCE MODE 
 
 
 # Inference Torch Mode 
 with torch.inference_mode():
+    # Model Generation (just a response check  nothing research related)
     output = model.generate(
         input_ids=input_ids,
         max_new_tokens=20,
