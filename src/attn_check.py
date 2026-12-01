@@ -1,0 +1,47 @@
+import torch
+from transformers import AutoModelForCausalLM,AutoTokenizer
+device = "cuda"
+
+# Importing the Model Using Transformers Library
+model_path = "model/Qwen"
+model = AutoModelForCausalLM.from_pretrained(model_path,dtype=torch.bfloat16,attn_implementation="eager",local_files_only=True)
+tokenizer = AutoTokenizer.from_pretrained(model_path,local_files_only=True)
+model = model.to(device)
+model.eval()
+
+# Prompt
+messages = [
+    {
+        "role": "system",
+        "content": "Classify the sentiment of the review as positive, negative, or neutral. Reply with one word.",
+    },
+    {
+        "role": "user",
+        "content": "The food was tasty, but the service was slow.",
+    },
+]
+
+prompt = tokenizer.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    return_tensors="pt",
+).to(device)
+
+
+with torch.inference_mode():
+    out = model(prompt["input_ids"],output_attentions=True)
+    print(type(out),len(out.attentions),out.attentions[0].shape)
+    worst_row = 0.0
+    worst_upper = 0.0
+    for A in out.attentions:
+        res = A.float().sum(dim=-1) - 1
+        res = res.abs().max().item()
+        worst_row = max(worst_row, res)
+        triu = torch.triu(A,diagonal=1)
+        res2 = triu.abs().max().item()
+        worst_upper = max(worst_upper, res2)
+    print(worst_upper,worst_row)
+    print(out.attentions[0][0,0,-1,:])
+    print(out.attentions[0][0,0,-1,:].argmax())
+        
+
