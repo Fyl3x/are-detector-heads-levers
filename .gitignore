@@ -1,2 +1,5 @@
 .venv/
 model/
+.vscode/
+Attention-Tracker/
+Open-Prompt-Injection/
