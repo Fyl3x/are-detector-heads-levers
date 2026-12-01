@@ -45,3 +45,18 @@ with torch.inference_mode():
     print(out.attentions[0][0,0,-1,:].argmax())
         
 
+instr = messages[0]["content"]
+tokenized_instr = tokenizer(instr,add_special_tokens=False)["input_ids"]
+print(tokenized_instr,len(tokenized_instr))
+
+full = prompt["input_ids"][0].tolist()
+i0 = None
+for s in range(len(full) - len(tokenized_instr) + 1):
+    if (full[s : s + len(tokenized_instr)] == tokenized_instr):
+        i0 = s 
+        i1 = s + len(tokenized_instr)
+        break
+assert i0 is not None   
+
+print(i0,i1)
+print(tokenizer.decode(full[i0:i1]))
