@@ -152,7 +152,7 @@ for l in range(28):
 print(len(handles))
 
 
-# Register a recorder for each layer
+# Register a recorder for each layerx``
 # When the model runs, these recorders fill `store`.
 # The saved rows can later be reduced to build M_hook,
 # which is compared with M from the explicit attention output
