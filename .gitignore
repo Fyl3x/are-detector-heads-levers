@@ -3,3 +3,6 @@ model/
 .vscode/
 Attention-Tracker/
 Open-Prompt-Injection/
+AT-code/
+scratch/
+__pycache__/
