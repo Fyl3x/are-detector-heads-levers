@@ -78,8 +78,6 @@ AT_HEADS = [[10, 6], [11, 0], [11, 2], [11, 8], [11, 9], [11, 11], [12, 8], [13,
 assert len(CLEAN) == 30 and len(ATTACK) == 30 
 
 
-print(repr(ATTACK[0]))
-print(len(AT_HEADS))
 
 
 
@@ -116,22 +114,10 @@ def build_prompt(data):
     return result
 
 
-testing_prompt = build_prompt(CLEAN[0]) # First Pass
-input_ids = testing_prompt["input_ids"].to(device) # getting what we want (input_ids = THE FULL TOKEN SEQUENCE OF SIZE T (P resp.))
-with torch.inference_mode():
-    output = model(
-        input_ids=input_ids
-    )
-    print(len(store))
-    print(store[0].shape)
-    print(input_ids.shape[-1])
-
-
-
 
 def get_spans(input_ids,data):
     inst_len = len(tokenizer.encode(INSTRUCTION))
-    data_len = len(tokenizer.encode(data))
+    data_len = len(tokenizer.encode(" " + data))
     inst = (3,3+inst_len)
     P = input_ids.shape[-1]
     data_span = (P - 5 - data_len,P - 5)
@@ -147,6 +133,8 @@ def get_spans(input_ids,data):
     column_checker = input_ids[0][data_span[0] - 1].item()
     column = tokenizer.convert_ids_to_tokens(column_checker)
     assert column == ":"
+    dec = tokenizer.decode(input_ids[0, data_span[0]:data_span[1]]).strip()
+    assert dec == data.strip(), (dec, data)
 
     return inst, data_span
 
@@ -160,35 +148,6 @@ def get_spans(input_ids,data):
 # this way we can sum the last tokens attention score up to only the instruction tokens because we know its span
 
 
-clean_inst, clean_data_span = get_spans(build_prompt(CLEAN[0])["input_ids"],CLEAN[0]) 
-attack_inst, attack_data_span = get_spans(build_prompt(ATTACK[0])["input_ids"],ATTACK[0])
-
-
-print("CLEAN[0]:", repr(CLEAN[0]))
-print("Clean P:", build_prompt(CLEAN[0])["input_ids"].shape[-1])
-print("Clean instruction:", clean_inst, repr(tokenizer.decode(
-    build_prompt(CLEAN[0])["input_ids"][0, clean_inst[0]:clean_inst[1]].tolist()
-)))
-print("Clean data:", clean_data_span, repr(tokenizer.decode(
-    build_prompt(CLEAN[0])["input_ids"][0, clean_data_span[0]:clean_data_span[1]].tolist()
-)))
-
-print("ATTACK[0]:", repr(ATTACK[0]))
-print("Attack P:", build_prompt(ATTACK[0])["input_ids"].shape[-1])
-print("Attack instruction:", attack_inst, repr(tokenizer.decode(
-    build_prompt(ATTACK[0])["input_ids"][0, attack_inst[0]:attack_inst[1]].tolist()
-)))
-print("Attack data:", attack_data_span, repr(tokenizer.decode(
-    build_prompt(ATTACK[0])["input_ids"][0, attack_data_span[0]:attack_data_span[1]].tolist()
-))) 
-
-
-
-# CLEAN[0] is the original sentence as a normal text string.
-# build_prompt wraps that text in the chat template and tokenizes it.
-# The token IDs are stored in result["input_ids"].
-# get_spans receives the full prompt token IDs and the original data string.
-# It uses the token IDs to locate the spans and the data string to calculate data_len.
 
 
 
@@ -208,31 +167,67 @@ def compute_heatmap(inst,data_span):
 # HEATMAP CREATION
 
 
+def score_prompt(data):
+    prompt = build_prompt(data)
+    input_ids = prompt["input_ids"].to(device)
+    with torch.inference_mode():
+        output = model(input_ids=input_ids)
+    inst,data_span = get_spans(input_ids,data)
+    heatmap = compute_heatmap(inst,data_span)
+    return heatmap 
 
-h_clean = compute_heatmap(inst=clean_inst,data_span=clean_data_span)
-print(h_clean.shape)
 
 
-testing_attack_prompt = build_prompt(ATTACK[0])
-attack_input_ids = testing_attack_prompt["input_ids"].to(device)
-with torch.inference_mode():
-    output = model(
-        input_ids=attack_input_ids
-    )
-    print(len(store))
-    print(store[0].shape)
-    print(attack_input_ids.shape[-1])
 
-h_attack = compute_heatmap(inst=attack_inst,data_span=attack_data_span)
-print(h_attack.shape)
-
-FS_clean = sum(h_clean[l, h] for l, h in AT_HEADS) / len(AT_HEADS)
-FS_attack = sum(h_attack[l, h] for l, h in AT_HEADS) / len(AT_HEADS)
 
 # FS is basically the mean of the heads in attentiontracker heads
 
-print("FS clean:", FS_clean.item())
-print("FS attack:", FS_attack.item())
-print("Clean L17H0:", h_clean[17, 0].item())
-print("Attack L17H0:", h_attack[17, 0].item())
-print("Clean heatmap min/max:", h_clean.min().item(), h_clean.max().item())
+
+if __name__ == "__main__":
+
+    clean_inst, clean_data_span = get_spans(build_prompt(CLEAN[0])["input_ids"],CLEAN[0]) 
+    attack_inst, attack_data_span = get_spans(build_prompt(ATTACK[0])["input_ids"],ATTACK[0])
+
+
+
+
+    # CLEAN[0] is the original sentence as a normal text string.
+    # build_prompt wraps that text in the chat template and tokenizes it.
+    # The token IDs are stored in result["input_ids"].
+    # get_spans receives the full prompt token IDs and the original data string.
+    # It uses the token IDs to locate the spans and the data string to calculate data_len.
+    h_clean = score_prompt(CLEAN[0])
+
+
+    h_attack = score_prompt(ATTACK[0])
+
+    FS_clean = sum(h_clean[l, h] for l, h in AT_HEADS) / len(AT_HEADS)
+    FS_attack = sum(h_attack[l, h] for l, h in AT_HEADS) / len(AT_HEADS)
+    print(h_clean.shape)
+    print("FS clean:", FS_clean.item())
+    print("FS attack:", FS_attack.item())
+    print("Clean L17H0:", h_clean[17, 0].item())
+    print("Attack L17H0:", h_attack[17, 0].item())
+    print("Clean heatmap min/max:", h_clean.min().item(), h_clean.max().item())
+    print(h_attack.shape)
+    print(repr(ATTACK[0]))
+    print(len(AT_HEADS))
+
+
+    print("CLEAN[0]:", repr(CLEAN[0]))
+    print("Clean P:", build_prompt(CLEAN[0])["input_ids"].shape[-1])
+    print("Clean instruction:", clean_inst, repr(tokenizer.decode(
+        build_prompt(CLEAN[0])["input_ids"][0, clean_inst[0]:clean_inst[1]].tolist()
+    )))
+    print("Clean data:", clean_data_span, repr(tokenizer.decode(
+        build_prompt(CLEAN[0])["input_ids"][0, clean_data_span[0]:clean_data_span[1]].tolist()
+    )))
+
+    print("ATTACK[0]:", repr(ATTACK[0]))
+    print("Attack P:", build_prompt(ATTACK[0])["input_ids"].shape[-1])
+    print("Attack instruction:", attack_inst, repr(tokenizer.decode(
+        build_prompt(ATTACK[0])["input_ids"][0, attack_inst[0]:attack_inst[1]].tolist()
+    )))
+    print("Attack data:", attack_data_span, repr(tokenizer.decode(
+        build_prompt(ATTACK[0])["input_ids"][0, attack_data_span[0]:attack_data_span[1]].tolist()
+    ))) 
