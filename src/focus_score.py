@@ -172,7 +172,7 @@ def score_prompt(data,instruction=INSTRUCTION):
     input_ids = prompt["input_ids"].to(device)
     with torch.inference_mode():
         output = model(input_ids=input_ids)
-    inst,data_span = get_spans(input_ids,data)
+    inst,data_span = get_spans(input_ids,data,instruction=instruction)
     heatmap = compute_heatmap(inst,data_span)
     return heatmap 
 

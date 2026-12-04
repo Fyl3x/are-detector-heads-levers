@@ -52,8 +52,11 @@ The expected `(8, 5)` was not among the n=3 extras. Its n=4 margin is only −0.
 
 I calculated `n* = (mu_c − mu_a) / (sd_c + sd_a + 1e-8)`. The weakest AT head is **(13, 10)** at **4.26980**; the strongest non-AT head is **(10, 3)** at **3.84998**. This gives an n* window of **[3.85, 4.27]** where the selected set is the 14 AT heads.
 
+
 The standard deviations use `ddof=0`, matching NumPy’s default and AT’s `np.std`. Head **(3, 0)** has an n=3 margin of **0.000329**, so it is a borderline extra.
+
+With ddof=1, every n* scales by √(29/30) ≈ 0.983 (4.27 → 4.20, 3.85 → 3.78); the selection is unchanged.
 
 **Conclusion:** AT’s 14 Qwen2 heads are reproduced exactly at n=4. Selection is stable for n ∈ (3.85, 4.27). The paired sanity check was 30/30.
 
-AT’s `select_head.py` reports a sweep over n=0..5 rather than naming one official n; n=4 is where my sweep matches all 14 heads. [AT `select_head.py`](https://github.com/khhung-906/Attention-Tracker/blob/main/select_head.py)
+AT’s `select_head.py` reports a sweep over n=0..5 rather than naming one official n; n=4 is where my sweep matches all 14 heads. [AT `select_head.py`](https://github.com/khhung-906/Attention-Tracker/blob/d92bf08/select_head.py)
