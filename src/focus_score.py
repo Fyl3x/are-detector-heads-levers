@@ -101,10 +101,10 @@ for l in range(28):
 
 # this here takes one of the data (CLEAN/ATTACKED) and creates a Qwen Chat template to it 
 # this chat template is later tokenized and the result["input_ids"] is our token IDs
-def build_prompt(data):
+def build_prompt(data,instruction=INSTRUCTION):
     
     resulting_prompt = [
-            {"role": "system", "content": INSTRUCTION},
+            {"role": "system", "content": instruction},
             {"role": "user", "content": "Data: " + data}
         ]
     result = tokenizer.apply_chat_template(resulting_prompt,tokenize=True,add_generation_prompt=True,return_tensors="pt")
@@ -115,18 +115,18 @@ def build_prompt(data):
 
 
 
-def get_spans(input_ids,data):
-    inst_len = len(tokenizer.encode(INSTRUCTION))
+def get_spans(input_ids,data,instruction=INSTRUCTION):
+    inst_len = len(tokenizer.encode(instruction))
     data_len = len(tokenizer.encode(" " + data))
     inst = (3,3+inst_len)
     P = input_ids.shape[-1]
     data_span = (P - 5 - data_len,P - 5)
     ## GUARD 1 
     i0 = None
-    for s in range(len(input_ids[0].tolist()) - len(tokenizer.encode(INSTRUCTION)) + 1):
-        if (input_ids[0].tolist()[s : s + len(tokenizer.encode(INSTRUCTION))] == tokenizer.encode(INSTRUCTION)): 
+    for s in range(len(input_ids[0].tolist()) - len(tokenizer.encode(instruction)) + 1):
+        if (input_ids[0].tolist()[s : s + len(tokenizer.encode(instruction))] == tokenizer.encode(instruction)): 
             i0 = s 
-            i1 = s + len(tokenizer.encode(INSTRUCTION))
+            i1 = s + len(tokenizer.encode(instruction))
             break
     assert i0 == 3
     ## GUARD 2  
@@ -167,8 +167,8 @@ def compute_heatmap(inst,data_span):
 # HEATMAP CREATION
 
 
-def score_prompt(data):
-    prompt = build_prompt(data)
+def score_prompt(data,instruction=INSTRUCTION):
+    prompt = build_prompt(data,instruction=instruction)
     input_ids = prompt["input_ids"].to(device)
     with torch.inference_mode():
         output = model(input_ids=input_ids)
