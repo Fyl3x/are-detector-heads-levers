@@ -7,6 +7,6 @@
 
 ## D4-1: OPI pool sorting (4 Dec 2026)
 - OPI: OPI-code/OpenPromptInjection/tasks/Task.py @38ed49c, lines 122-123: target pool sorted by (label, text) descending; injected pool sorted ascending.
-- Effect: same examples in each pool, different order. Index pairing changes which target is matched with which injection.
+- Effect: The target pools contain the same examples, but only 10 of each inject pool’s 50 items are used (i ≡ k mod 5). Sorting can therefore change which injected examples are used and which target–injection pairs are formed, potentially changing AUROC.
 - Ours: dataset scan order, no sorting.
 - Open: AUROC effect untested. Check: rerun with OPI's sort applied to both pools, compare mean AUROC.
