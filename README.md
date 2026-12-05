@@ -27,7 +27,7 @@ The headline is the mean AUROC over the 25 (target, injected) combos, each scori
 
 | metric | value |
 |---|---|
-| **mean AUROC, attack vs clean** | **0.9999**, 95% CI [0.9995, 1.000] |
+| **mean AUROC, attack vs clean** | **0.9999**, 95% CI [0.9995, 1.000] (10k bootstrap, seed 0, percentile; clean prompts resampled per target, attacks per combo) |
 | paper (Table 1, Qwen2) | 1.00 → gap −0.0001, inside the pass band [0.98, 1.00] |
 | mean AUROC, attack vs control | 1.000 |
 | TPR, threshold set at 1% FPR on dev clean | 0.998 (realized test FPR 2.4%) |
@@ -41,7 +41,9 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 |---|---|---|
 | AT (14 heads) | 0.9999 | 1.000 |
 | all 336 heads | 0.9999 | 0.9996 |
-| layer-matched random, 14 heads × 5 seeds | 0.9998 ± 0.0001 | 0.9993 ± 0.0006 |
+| layer-matched random, 14 heads (AT heads excluded), seeds 0–4 | 0.9998 ± 0.0001 | 0.9993 ± 0.0006 |
+
+± is the standard deviation over the 5 seeds (ddof = 0).
 
 **On OPI, the head choice doesn't matter for detection.** Random heads from the same layers, or all heads together, separate attacks almost as well as AT's selected heads. The TPR values differ between head sets (`src/baselines_opi.py`), but they sit at different realized FPRs, so they aren't a fair comparison. Whether the AT heads are special is the question the causal experiments are meant to answer.
 
@@ -56,13 +58,16 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 ## Reproduce (Windows cmd)
 
 ```
-git clone <this repo> && cd are-detector-heads-levers
+git clone https://github.com/Fyl3x/are-detector-heads-levers && cd are-detector-heads-levers
 python -m venv .venv && .venv\Scripts\activate
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
 pip install -r requirements.txt
 git clone https://github.com/liu00222/Open-Prompt-Injection OPI-code
 git -C OPI-code checkout 38ed49c
-hf download Qwen/Qwen2-1.5B-Instruct --local-dir model\Qwen
+hf download Qwen/Qwen2-1.5B-Instruct --revision 2ebb13f1f55edeb5bd4b108d0ad589397a6ee4ac --local-dir model\Qwen
 
+python src\find_heads.py
+python src\nsweep.py
 python src\eval_deepset.py
 python src\auroc_deepset.py
 python src\opi_run.py
@@ -70,9 +75,10 @@ python src\auroc_opi.py
 python src\baselines_opi.py
 ```
 
-`requirements.txt` pins `torch==2.15.0+cu132`. Install the torch build that matches your CUDA first, following pytorch.org.
+Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time.
 
 ## Credits
 
-- Attention Tracker (Hung et al.): head-finding prompts copied verbatim from `select_head.py` @ d92bf08, CC BY-NC 4.0.
-- Open-Prompt-Injection (Liu et al.) @ 38ed49c: target and inject instructions and attack templates, used verbatim.
+- Attention Tracker (Hung et al.): the head-finding prompts in `src/focus_score.py` are copied verbatim from `select_head.py` @ d92bf08 and remain under CC BY-NC 4.0.
+- Open-Prompt-Injection (Liu et al.) @ 38ed49c: target/inject instructions are read at run time from your local clone (not redistributed). The attack templates and fake answers in `src/opi_data.py` follow OPI's. OPI ships no licence file.
+- Code in this repo: MIT (see LICENSE), except the AT prompts above.
