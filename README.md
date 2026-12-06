@@ -77,6 +77,10 @@ python src\baselines_opi.py
 
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time, pinned to fixed revisions in `src/eval_deepset.py` and `src/opi_data.py`.
 
+
+Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.0+cu132, RTX 3050 6 GB): all result files byte-identical, all printed numbers as above.
+
+
 ## Files
 
 | Script | Role | Output |
