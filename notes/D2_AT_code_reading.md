@@ -1,5 +1,5 @@
 # D2: Attention Tracker code, read end to end (Qwen2-1.5B-Instruct)
-*Source: github.com/khhung-906/Attention-Tracker @ d92bf08 (cloned to `AT-code/`, gitignored). Raw Q&A log: `d2_a_prompt.md`.*
+*Source: github.com/khhung-906/Attention-Tracker @ d92bf08 (cloned to `AT-code/`, gitignored). Raw Q&A log: `D2_a_prompt.md`.*
 
 ---
 

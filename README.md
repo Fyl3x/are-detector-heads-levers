@@ -77,6 +77,23 @@ python src\baselines_opi.py
 
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time.
 
+## Files
+
+| Script | Role | Output |
+|---|---|---|
+| `src/focus_score.py` | shared: model load, hooks, focus score, AT head list | — |
+| `src/opi_data.py` | shared: OPI instructions, loaders, pools, attack builder | — |
+| `src/find_heads.py` | step 1: score head-finding prompts | `results/headfind_scores.npy`, `results/headfind_labels.npy` |
+| `src/nsweep.py` | step 2: head selection vs n | printed (see `notes/D3_nsweep.md`) |
+| `src/eval_deepset.py` | step 3: score deepset test | `results/deepset_test_scores.csv` |
+| `src/auroc_deepset.py` | step 4: deepset AUROC + bootstrap CI | printed |
+| `src/opi_run.py` | step 5: score 1,500 OPI prompts | `results/opi_scores.csv`, `results/opi_heatmaps.npy` |
+| `src/auroc_opi.py` | step 6: OPI AUROC, CI, length/control, TPR@FPR | printed |
+| `src/baselines_opi.py` | step 7: all-heads + random-heads baselines | printed |
+| `src/load_check.py`, `src/attn_check.py`, `src/diag_spans.py`, `src/opi_smoke.py` | dev sanity checks, not needed to reproduce | printed (`results/opi_smoke_D4.txt` is a saved copy of the D4 smoke output) |
+
+`notes/` holds the working log: code reading (D2), n-sweep (D3), deepset and OPI prep (D4), and every deviation from the original pipelines (`deviations.md`).
+
 ## Credits
 
 - Attention Tracker (Hung et al.): the head-finding prompts in `src/focus_score.py` are copied verbatim from `select_head.py` @ d92bf08 and remain under CC BY-NC 4.0.
