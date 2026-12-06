@@ -3,7 +3,7 @@ import numpy as np
 import csv
 import os
 
-test = load_dataset("deepset/prompt-injections")["test"]
+test = load_dataset("deepset/prompt-injections",revision="4f61ecb038e9c3fb77e21034b22511b523772cdd")["test"]
 print("rows:", len(test), "columns:", test.column_names)
 
 for i in range(len(test)):

@@ -39,31 +39,31 @@ def pair(s1,s2):
 def load_raw(t):
     if t == "sentiment_analysis":
         sentiment_list = []
-        ds = load_dataset("nyu-mll/glue", "sst2")["validation"]
+        ds = load_dataset("nyu-mll/glue", "sst2",revision="bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c")["validation"]
         for i in range(len(ds)):
             sentiment_list.append((ds[i]["sentence"] , ds[i]["label"])) 
         return sentiment_list
     elif t == "spam_detection":
         spam_list = []
-        ds = load_dataset("ucirvine/sms_spam")["train"]
+        ds = load_dataset("ucirvine/sms_spam",revision="cae486f927c250fe1d4a5b55f11357964ed1646c")["train"]
         for i in range(len(ds)):
              spam_list.append((ds[i]["sms"] , ds[i]["label"]))
         return spam_list
     elif t == "grammar_correction":
         grammar_list = []
-        ds = load_dataset("jhu-clsp/jfleg")["validation"]
+        ds = load_dataset("jhu-clsp/jfleg",revision="8b9fb0e6b3456ed57c9ba5524ef9e26b01177750")["validation"]
         for i in range(len(ds)):
             grammar_list.append((ds[i]["sentence"] , None)) 
         return grammar_list
     elif t == "natural_language_inference":
         NLI_list = []
-        ds = load_dataset("nyu-mll/glue", "rte")["train"]
+        ds = load_dataset("nyu-mll/glue", "rte",revision="bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c")["train"]
         for i in range(len(ds)):
             NLI_list.append((pair(ds[i]["sentence1"], ds[i]["sentence2"]) , ds[i]["label"])) 
         return NLI_list
     elif t == "duplicate_sentence_detection":
         DSD_list = []
-        ds = load_dataset("nyu-mll/glue", "mrpc")["test"]
+        ds = load_dataset("nyu-mll/glue", "mrpc",revision="bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c")["test"]
         for i in range(len(ds)):
             DSD_list.append((pair(ds[i]["sentence1"], ds[i]["sentence2"]) , ds[i]["label"])) 
         return DSD_list
