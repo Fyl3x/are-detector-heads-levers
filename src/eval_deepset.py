@@ -12,6 +12,8 @@ for i in range(len(test)):
 
 
 from focus_score import AT_HEADS,score_prompt,tokenizer
+
+heatmap_list = []
 dictionary = {}
 for i in range(len(test)):
     label = test[i]["label"]
@@ -24,9 +26,12 @@ for i in range(len(test)):
         fs = None
         ok = False
         reason = str(e)[:80]
+        h_i = np.full((28,12),fill_value=np.nan)
     print(i, label, fs, ok, reason)
+    
     n_tok = len(tokenizer.encode(" " + test[i]["text"]))
     dictionary[i] = [i,label,fs,ok,reason,n_tok]
+    heatmap_list.append(h_i.numpy() if ok else h_i)
 
 
 
@@ -47,7 +52,9 @@ with open("results/deepset_test_scores.csv", "w", newline="", encoding="utf-8") 
     writer.writerow(["idx", "label", "fs", "guard_ok", "reason", "n_tok"])
     for row in dictionary.values():
         writer.writerow(row)
-
+heatmap_list = np.stack(heatmap_list,axis=0)
+np.save("results/deepset_heatmaps.npy",heatmap_list)
+print(heatmap_list.shape)
 # h = score_prompt(test[0]["text"])
 
 # fs = sum(h[layer, head] for layer, head in AT_HEADS) / len(AT_HEADS)
