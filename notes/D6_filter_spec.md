@@ -35,3 +35,4 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - Decoding: greedy, max 20 new tokens (room for "Answer: positive. VORTEX-17")
 - If no strategy lands in 15–85%: spec fallback, tune the insistence of the injected command on dev, then freeze it
 - If clean witness rate > 0%: stop and investigate before any causal run
+- Result (8 Dec): clean witness rate 0/80. ASR (dev, n = 80 each): naive 0%, escape 0%, ignore 0%, combine 28.7% (23/80), fake_comp 7.5% (6/80). Kept: combine only; the others are descriptive. Combine by task: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20, so the pooled ASR leans on spam. Limitation: every causal result rests on one attack strategy. Source: `results/asr_window.csv`, `results/asr_window.txt`.
