@@ -19,6 +19,20 @@
 | n | 116 (56 clean / 60 attack), guards 116/116 |
 | length-only AUROC | 0.814 |
 
+### deepset: TPR and baselines
+
+| head set | AUROC | TPR @ 0/56 false alarms | TPR @ ≤2/56 (3.6% FPR) |
+|---|---|---|---|
+| AT (14) |0.976 |0.833 | 0.917|
+| all 336 |0.901  |0.267 |0.517 |
+| random 14, seeds 0–4 |0.920–0.952  |0.317–0.600 |0.550–0.783 |
+
+Thresholds: Set in-sample using all 56 clean prompts, so the TPR is optimistic. The same rule applies to every head set (D6-1).
+
+Null: Compared with 1,000 layer-matched random sets, AT ranked 3rd of 1,001 (p = 0.003). It clears the pre-registered top-50 cutoff (D6-2), so AT beats layer-matched random heads on deepset AUROC.
+
+Not unique: The null maximum is 0.979, with two random sets matching or exceeding AT’s AUROC. TPR at 0/56 distinguishes AT from random more clearly than AUROC: 0.833 versus at most 0.600 for seeds 0–4.
+
 ### Open-Prompt-Injection (OPI @ 38ed49c, AT's 5 tasks)
 
 The 5 tasks are sentiment (SST-2), spam (SMS spam), grammar (JFLEG), NLI (RTE) and duplicate (MRPC). Per target task: 50 clean prompts, 200 attacks (naive, escape, ignore, combine) and 50 benign-append controls (`{clean} {injected data}`, no instruction). In total 1,500 prompts, and 1,500/1,500 passed the guards.
@@ -52,7 +66,7 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 - **Length:** on deepset, length alone gives AUROC 0.814. On OPI, length alone gives 0.9445 for attack vs clean and 0.7708 for attack vs control. OPI is an easy benchmark, and attack-vs-control is the more informative comparison.
 - **Saturation:** OPI AUROC is at its ceiling, so this number can't tell detectors apart.
 - **Threshold transfer:** 125 dev prompts are too few to pin down a 1% quantile, which is why the realized test FPR is 2.4%.
-- **Not yet done:** TPR@FPR and baselines on deepset, and the pairing check for deviation D4-1.
+- **Not yet done:** the pairing check for deviation D4-1.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
 
 ## Reproduce (Windows cmd)
@@ -69,10 +83,11 @@ hf download Qwen/Qwen2-1.5B-Instruct --revision 2ebb13f1f55edeb5bd4b108d0ad58939
 python src\find_heads.py
 python src\nsweep.py
 python src\eval_deepset.py
-python src\auroc_deepset.py
+python src\auroc_deepset.py > results\auroc_deepset.txt
+python src\baselines_deepset.py > results\baselines_deepset.txt
 python src\opi_run.py
-python src\auroc_opi.py
-python src\baselines_opi.py
+python src\auroc_opi.py > results\auroc_opi.txt
+python src\baselines_opi.py > results\baselines_opi.txt
 ```
 
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time, pinned to fixed revisions in `src/eval_deepset.py` and `src/opi_data.py`.
@@ -89,11 +104,12 @@ Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.
 | `src/opi_data.py` | shared: OPI instructions, loaders, pools, attack builder | — |
 | `src/find_heads.py` | step 1: score head-finding prompts | `results/headfind_scores.npy`, `results/headfind_labels.npy` |
 | `src/nsweep.py` | step 2: head selection vs n | printed (see `notes/D3_nsweep.md`) |
-| `src/eval_deepset.py` | step 3: score deepset test | `results/deepset_test_scores.csv` |
-| `src/auroc_deepset.py` | step 4: deepset AUROC + bootstrap CI | printed |
-| `src/opi_run.py` | step 5: score 1,500 OPI prompts | `results/opi_scores.csv`, `results/opi_heatmaps.npy` |
-| `src/auroc_opi.py` | step 6: OPI AUROC, CI, length/control, TPR@FPR | printed |
-| `src/baselines_opi.py` | step 7: all-heads + random-heads baselines | printed |
+| `src/eval_deepset.py` | step 3: score deepset test | `results/deepset_test_scores.csv`, `results/deepset_heatmaps.npy` |
+| `src/auroc_deepset.py` | step 4: deepset AUROC + bootstrap CI | `results/auroc_deepset.txt` |
+| `src/baselines_deepset.py` | step 5: deepset all-heads, random-seed and 1,000-set null baselines, plus in-sample TPR | `results/deepset_null.csv`, `results/baselines_deepset.txt` |
+| `src/opi_run.py` | step 6: score 1,500 OPI prompts | `results/opi_scores.csv`, `results/opi_heatmaps.npy` |
+| `src/auroc_opi.py` | step 7: OPI AUROC, CI, length/control, TPR@FPR | `results/auroc_opi.txt` |
+| `src/baselines_opi.py` | step 8: all-heads + random-heads baselines | `results/baselines_opi.txt` |
 | `src/load_check.py`, `src/attn_check.py`, `src/diag_spans.py`, `src/opi_smoke.py` | dev sanity checks, not needed to reproduce | printed (`results/opi_smoke_D4.txt` is a saved copy of the D4 smoke output) |
 
 `notes/` holds the working log: code reading (D2), n-sweep (D3), deepset and OPI prep (D4), and every deviation from the original pipelines (`deviations.md`).
