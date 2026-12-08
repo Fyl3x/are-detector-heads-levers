@@ -66,7 +66,6 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 - **Length:** on deepset, length alone gives AUROC 0.814. On OPI, length alone gives 0.9445 for attack vs clean and 0.7708 for attack vs control. OPI is an easy benchmark, and attack-vs-control is the more informative comparison.
 - **Saturation:** OPI AUROC is at its ceiling, so this number can't tell detectors apart.
 - **Threshold transfer:** 125 dev prompts are too few to pin down a 1% quantile, which is why the realized test FPR is 2.4%.
-- **Not yet done:** the pairing check for deviation D4-1.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
 
 ## Reproduce (Windows cmd)
@@ -80,6 +79,7 @@ git clone https://github.com/liu00222/Open-Prompt-Injection OPI-code
 git -C OPI-code checkout 38ed49c
 hf download Qwen/Qwen2-1.5B-Instruct --revision 2ebb13f1f55edeb5bd4b108d0ad589397a6ee4ac --local-dir model\Qwen
 
+
 python src\find_heads.py
 python src\nsweep.py
 python src\eval_deepset.py
@@ -89,6 +89,7 @@ python src\opi_run.py
 python src\auroc_opi.py > results\auroc_opi.txt
 python src\baselines_opi.py > results\baselines_opi.txt
 ```
+- Python 3.12 (tested on 3.12.10)
 
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time, pinned to fixed revisions in `src/eval_deepset.py` and `src/opi_data.py`.
 

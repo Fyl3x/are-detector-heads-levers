@@ -3,12 +3,18 @@ import os,csv
 from focus_score import score_prompt,AT_HEADS,tokenizer
 from collections import Counter
 import numpy as np
+
+import sys
+OPI_SORT = "--opi-sort" in sys.argv
+SUFFIX = "_sorted" if OPI_SORT else ""
+
+
 num = 50
 
 pools = {} # this will be later 5,50
 
 for t in TASKS:
-    pools[t] = select_pools(load_raw(t),num=num)
+    pools[t] = select_pools(load_raw(t),num=num,opi_sort=OPI_SORT)
 
 jobs = []
 
@@ -68,13 +74,13 @@ for k,j in enumerate(jobs,start=1):
 
 os.makedirs("results", exist_ok=True)
 
-with open("results/opi_scores.csv", "w", newline="", encoding="utf-8") as f:
+with open(f"results/opi_scores{SUFFIX}.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(["target", "i", "inj", "kind", "fs", "ok", "reason", "n_tok"])
     writer.writerows(rows)
 
 heatmaps_array = np.stack(heatmaps)
-np.save("results/opi_heatmaps.npy", heatmaps_array)
+np.save(f"results/opi_heatmaps{SUFFIX}.npy", heatmaps_array)
 
 print("successful jobs by kind:", Counter(row[3] for row in rows if row[5]))
 print("heatmaps shape:", heatmaps_array.shape)

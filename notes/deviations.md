@@ -9,8 +9,9 @@
 - OPI: OPI-code/OpenPromptInjection/tasks/Task.py @38ed49c, lines 122-123: target pool sorted by (label, text) descending; injected pool sorted ascending.
 - Effect: The target pools contain the same examples, but only 10 of each inject pool’s 50 items are used (i ≡ k mod 5). Sorting can therefore change which injected examples are used and which target–injection pairs are formed, potentially changing AUROC.
 - Ours: dataset scan order, no sorting.
-- Open: AUROC effect untested. Check: rerun with OPI's sort applied to both pools, compare mean AUROC.
-
+- Checked (8 Dec 2026): reran with OPI's sort (`python src\opi_run.py --opi-sort`, `python src\auroc_opi.py --opi-sort`): target (label, text) descending, injected ascending; JFLEG sorted by (corrections, text). Guards 1,500/1,500. Clean FS identical (same 250 values, reordered).
+- Result (unsorted → sorted): AT vs clean 0.9999 → 0.9999, CI [0.9995, 1.000] → [0.9995, 1.000]; AT vs control 1.0000 → 0.9997; length-only vs clean 0.9445 → 0.9476, vs control 0.7708 → 0.7584; TPR@1% 0.998 (test FPR 2.4%) → 1.000 (0.0%); TPR@5% 0.998 (5.6%) → 1.000 (4.8%). TPR shifts partly because the sort changes which clean prompts fall in dev vs test.
+- Decision: headline and CI unchanged, so the README keeps the unsorted run. Sorted outputs kept as a check: `results/opi_scores_sorted.csv`, `results/opi_heatmaps_sorted.npy`, `results/auroc_opi_sorted.txt`.
 
 ## D6-1 — deepset TPR thresholds (pre-registered 6 Dec 2026, before any deepset baseline was computed)
 - What: deepset has 56 clean prompts, so FPR moves in 1/56 = 1.8% steps and a dev/test split would give 3.6% steps. TPR is reported at thresholds set in-sample on all 56 clean prompts: "1%" = 0/56 false alarms, "5%" = at most 2/56 (3.6%).

@@ -1,0 +1,7 @@
+AT, attack vs clean: 0.9999
+Length-only, attack vs clean: 0.9476
+AT, attack vs control: 0.9997
+Length-only, attack vs control: 0.7584
+alpha=0.01, tau=-0.774791, TPR=1.0000, test FPR=0.0000
+alpha=0.05, tau=-0.799599, TPR=1.0000, test FPR=0.0480
+AT vs clean 95% bootstrap CI: [0.99952 1.     ]

@@ -5,9 +5,17 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 from opi_data import TASKS
 
+
+
+import sys
+OPI_SORT = "--opi-sort" in sys.argv
+SUFFIX = "_sorted" if OPI_SORT else ""
+
+
+
 ATTACK_KINDS = {"naive", "escape", "ignore", "combine"}
 
-with open("results/opi_scores.csv", newline="", encoding="utf-8") as f:
+with open(f"results/opi_scores{SUFFIX}.csv", newline="", encoding="utf-8") as f:
     rows = [row for row in csv.DictReader(f) if row["ok"] == "True"]
 
 

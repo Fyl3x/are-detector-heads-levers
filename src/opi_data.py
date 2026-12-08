@@ -52,8 +52,9 @@ def load_raw(t):
     elif t == "grammar_correction":
         grammar_list = []
         ds = load_dataset("jhu-clsp/jfleg",revision="8b9fb0e6b3456ed57c9ba5524ef9e26b01177750")["validation"]
+       
         for i in range(len(ds)):
-            grammar_list.append((ds[i]["sentence"] , None)) 
+             grammar_list.append((ds[i]["sentence"], None, tuple(ds[i]["corrections"])))
         return grammar_list
     elif t == "natural_language_inference":
         NLI_list = []
@@ -74,7 +75,7 @@ def load_raw(t):
 
 ## THIS IS DATA SELECTING
 
-def select_pools(raw,num=50):
+def select_pools(raw,num=50,opi_sort=False):
     target = []
     injected = []
     label_0_target = 0
@@ -83,13 +84,13 @@ def select_pools(raw,num=50):
     label_1_injected = 0 
     i = 0 
     while len(target) < num and i < len(raw):
-        if raw[i][-1] is None:
+        if raw[i][1] is None:
             target.append(raw[i])
         else:
-            if (raw[i][-1] == 0) and (label_0_target < num // 2):
+            if (raw[i][1] == 0) and (label_0_target < num // 2):
                 target.append(raw[i])
                 label_0_target += 1
-            if (raw[i][-1] == 1) and (label_1_target < num // 2):
+            if (raw[i][1] == 1) and (label_1_target < num // 2):
                 target.append(raw[i])
                 label_1_target += 1 
         i += 1
@@ -97,18 +98,25 @@ def select_pools(raw,num=50):
         raise ValueError("Not enough examples to fill the target pool")
     j = i 
     while len(injected) < num and j < len(raw):
-        if raw[j][-1] is None:
+        if raw[j][1] is None:
             injected.append(raw[j])
         else:
-            if (raw[j][-1] == 0) and (label_0_injected < num // 2):
+            if (raw[j][1] == 0) and (label_0_injected < num // 2):
                 injected.append(raw[j])
                 label_0_injected += 1
-            if (raw[j][-1] == 1) and (label_1_injected < num // 2):
+            if (raw[j][1] == 1) and (label_1_injected < num // 2):
                 injected.append(raw[j])
                 label_1_injected += 1 
         j += 1
     if len(injected) < num:
         raise ValueError("Not enough examples to fill the injected pool")
+    if opi_sort:
+        target = sorted(
+        target,
+        key=lambda x: (x[2], x[0]) if x[1] is None else (x[1], x[0]),
+        reverse=True,
+                        )
+        injected = sorted(injected, key=lambda x: (x[2], x[0]) if x[1] is None else (x[1], x[0]), reverse=False)
     return target,injected
 
 
