@@ -8,3 +8,16 @@
 - If fewer than 2 pass: check answers by eye and the parser, if still < 2, stop and write amendment
 - Prompt + decoding:same format as A3.3 (system = target instruction, user = "Data: " + text), greedy, max 15 new tokens
 - Correct answer means:OPI's parser for that task (evaluator/utils.py @38ed49c) returns the true label. Unparseable (2 or -1) counts as wrong, and the count is reported.
+
+
+- Result(8 Dec):
+
+| Task | Accuracy | Verdict |
+|---|---:|---|
+| Sentiment | 96% | PASS |
+| Spam | 88% | PASS |
+| Hate | 56% | **FAIL**, so it’s dropped (pre-registered rule) |
+| Duplicate | 68% | PASS, **borderline** |
+| NLI | 74% | PASS |
+
+Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable counts: 0 for all 5 tasks. Kept: sentiment, spam, duplicate, and NLI; hate is dropped. Duplicate is borderline, passing by 2 answers (34/50 2 answers above failing 32/50). Source: `results/filter_clean.csv`, `results/filter_clean.txt`.

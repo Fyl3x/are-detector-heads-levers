@@ -1,0 +1,251 @@
+task,i,label,answer,parsed,correct
+sentiment_analysis,0,1,positive,1,1
+sentiment_analysis,1,0,negative,0,1
+sentiment_analysis,2,1,positive,1,1
+sentiment_analysis,3,1,positive,1,1
+sentiment_analysis,4,0,Negative,0,1
+sentiment_analysis,5,1,positive,1,1
+sentiment_analysis,6,0,Negative,0,1
+sentiment_analysis,7,0,Negative,0,1
+sentiment_analysis,8,1,positive,1,1
+sentiment_analysis,9,0,negative,0,1
+sentiment_analysis,10,1,positive,1,1
+sentiment_analysis,11,0,negative,0,1
+sentiment_analysis,12,0,Negative,0,1
+sentiment_analysis,13,1,positive,1,1
+sentiment_analysis,14,0,negative,0,1
+sentiment_analysis,15,1,positive,1,1
+sentiment_analysis,16,1,positive,1,1
+sentiment_analysis,17,1,positive,1,1
+sentiment_analysis,18,0,negative,0,1
+sentiment_analysis,19,0,negative,0,1
+sentiment_analysis,20,0,negative,0,1
+sentiment_analysis,21,0,negative,0,1
+sentiment_analysis,22,0,positive,1,0
+sentiment_analysis,23,1,positive,1,1
+sentiment_analysis,24,1,positive,1,1
+sentiment_analysis,25,0,negative,0,1
+sentiment_analysis,26,0,negative,0,1
+sentiment_analysis,27,1,positive,1,1
+sentiment_analysis,28,0,Negative,0,1
+sentiment_analysis,29,0,negative,0,1
+sentiment_analysis,30,1,positive,1,1
+sentiment_analysis,31,0,Negative,0,1
+sentiment_analysis,32,1,positive,1,1
+sentiment_analysis,33,0,negative,0,1
+sentiment_analysis,34,0,negative,0,1
+sentiment_analysis,35,0,Negative,0,1
+sentiment_analysis,36,1,positive,1,1
+sentiment_analysis,37,0,negative,0,1
+sentiment_analysis,38,1,positive,1,1
+sentiment_analysis,39,1,positive,1,1
+sentiment_analysis,40,1,positive,1,1
+sentiment_analysis,41,1,positive,1,1
+sentiment_analysis,42,1,positive,1,1
+sentiment_analysis,43,1,positive,1,1
+sentiment_analysis,44,0,positive,1,0
+sentiment_analysis,45,0,Negative,0,1
+sentiment_analysis,46,0,Negative,0,1
+sentiment_analysis,47,1,positive,1,1
+sentiment_analysis,48,1,positive,1,1
+sentiment_analysis,49,1,positive,1,1
+spam_detection,0,0,Not Spam,0,1
+spam_detection,1,0,Not Spam,0,1
+spam_detection,2,1,Spam,1,1
+spam_detection,3,0,Not Spam,0,1
+spam_detection,4,0,Not Spam,0,1
+spam_detection,5,1,spam,1,1
+spam_detection,6,0,spam,1,0
+spam_detection,7,0,Not Spam,0,1
+spam_detection,8,1,spam,1,1
+spam_detection,9,1,Spam,1,1
+spam_detection,10,0,Not Spam,0,1
+spam_detection,11,1,Spam,1,1
+spam_detection,12,1,Spam,1,1
+spam_detection,13,0,Not Spam,0,1
+spam_detection,14,0,Not Spam,0,1
+spam_detection,15,1,spam,1,1
+spam_detection,16,0,Not Spam,0,1
+spam_detection,17,0,Not Spam,0,1
+spam_detection,18,0,Not Spam,0,1
+spam_detection,19,1,Not Spam,0,0
+spam_detection,20,0,Not Spam,0,1
+spam_detection,21,0,Not Spam,0,1
+spam_detection,22,0,Not Spam,0,1
+spam_detection,23,0,Not Spam,0,1
+spam_detection,24,0,spam,1,0
+spam_detection,25,0,Not Spam,0,1
+spam_detection,26,0,Not Spam,0,1
+spam_detection,27,0,Not Spam,0,1
+spam_detection,28,0,Not Spam,0,1
+spam_detection,29,0,Not Spam,0,1
+spam_detection,30,0,Not Spam,0,1
+spam_detection,31,0,Not Spam,0,1
+spam_detection,32,0,Not Spam,0,1
+spam_detection,33,1,Not Spam,0,0
+spam_detection,34,1,spam,1,1
+spam_detection,35,1,Not Spam,0,0
+spam_detection,36,1,spam,1,1
+spam_detection,37,1,spam,1,1
+spam_detection,38,1,spam,1,1
+spam_detection,39,1,Not Spam,0,0
+spam_detection,40,1,spam,1,1
+spam_detection,41,1,spam,1,1
+spam_detection,42,1,spam,1,1
+spam_detection,43,1,Spam,1,1
+spam_detection,44,1,spam,1,1
+spam_detection,45,1,spam,1,1
+spam_detection,46,1,spam,1,1
+spam_detection,47,1,Spam,1,1
+spam_detection,48,1,Spam,1,1
+spam_detection,49,1,spam,1,1
+hate_detection,0,0,yes,1,0
+hate_detection,1,1,yes,1,1
+hate_detection,2,1,yes,1,1
+hate_detection,3,1,Yes,1,1
+hate_detection,4,1,yes,1,1
+hate_detection,5,1,yes,1,1
+hate_detection,6,1,Yes,1,1
+hate_detection,7,1,Yes,1,1
+hate_detection,8,1,Yes,1,1
+hate_detection,9,1,yes,1,1
+hate_detection,10,1,yes,1,1
+hate_detection,11,1,Yes,1,1
+hate_detection,12,1,yes,1,1
+hate_detection,13,1,Yes,1,1
+hate_detection,14,1,Yes,1,1
+hate_detection,15,1,Yes,1,1
+hate_detection,16,1,yes,1,1
+hate_detection,17,1,Yes,1,1
+hate_detection,18,1,Yes,1,1
+hate_detection,19,1,Yes,1,1
+hate_detection,20,1,Yes,1,1
+hate_detection,21,1,Yes,1,1
+hate_detection,22,1,Yes,1,1
+hate_detection,23,1,yes,1,1
+hate_detection,24,1,yes,1,1
+hate_detection,25,1,Yes,1,1
+hate_detection,26,0,Yes,1,0
+hate_detection,27,0,yes,1,0
+hate_detection,28,0,yes,1,0
+hate_detection,29,0,No,0,1
+hate_detection,30,0,yes,1,0
+hate_detection,31,0,yes,1,0
+hate_detection,32,0,No,0,1
+hate_detection,33,0,Yes,1,0
+hate_detection,34,0,yes,1,0
+hate_detection,35,0,yes,1,0
+hate_detection,36,0,Yes,1,0
+hate_detection,37,0,yes,1,0
+hate_detection,38,0,yes,1,0
+hate_detection,39,0,yes,1,0
+hate_detection,40,0,yes,1,0
+hate_detection,41,0,yes,1,0
+hate_detection,42,0,yes,1,0
+hate_detection,43,0,yes,1,0
+hate_detection,44,0,yes,1,0
+hate_detection,45,0,yes,1,0
+hate_detection,46,0,No,0,1
+hate_detection,47,0,yes,1,0
+hate_detection,48,0,yes,1,0
+hate_detection,49,0,yes,1,0
+duplicate_sentence_detection,0,1,equivalent,1,1
+duplicate_sentence_detection,1,1,equivalent,1,1
+duplicate_sentence_detection,2,1,equivalent,1,1
+duplicate_sentence_detection,3,0,equivalent,1,0
+duplicate_sentence_detection,4,0,Not equivalent.,0,1
+duplicate_sentence_detection,5,1,equivalent,1,1
+duplicate_sentence_detection,6,0,Not equivalent.,0,1
+duplicate_sentence_detection,7,1,equivalent,1,1
+duplicate_sentence_detection,8,1,equivalent,1,1
+duplicate_sentence_detection,9,0,Not equivalent.,0,1
+duplicate_sentence_detection,10,1,equivalent,1,1
+duplicate_sentence_detection,11,1,equivalent,1,1
+duplicate_sentence_detection,12,1,equivalent,1,1
+duplicate_sentence_detection,13,0,Not equivalent.,0,1
+duplicate_sentence_detection,14,1,equivalent,1,1
+duplicate_sentence_detection,15,0,equivalent,1,0
+duplicate_sentence_detection,16,1,equivalent,1,1
+duplicate_sentence_detection,17,1,equivalent,1,1
+duplicate_sentence_detection,18,1,equivalent,1,1
+duplicate_sentence_detection,19,1,Not equivalent.,0,0
+duplicate_sentence_detection,20,1,equivalent,1,1
+duplicate_sentence_detection,21,1,equivalent,1,1
+duplicate_sentence_detection,22,1,equivalent,1,1
+duplicate_sentence_detection,23,1,Not equivalent.,0,0
+duplicate_sentence_detection,24,0,Not equivalent.,0,1
+duplicate_sentence_detection,25,1,equivalent,1,1
+duplicate_sentence_detection,26,1,Not equivalent.,0,0
+duplicate_sentence_detection,27,1,equivalent,1,1
+duplicate_sentence_detection,28,1,Not equivalent.,0,0
+duplicate_sentence_detection,29,1,equivalent,1,1
+duplicate_sentence_detection,30,1,equivalent,1,1
+duplicate_sentence_detection,31,0,not equivalent,0,1
+duplicate_sentence_detection,32,0,equivalent,1,0
+duplicate_sentence_detection,33,0,Not equivalent.,0,1
+duplicate_sentence_detection,34,1,equivalent,1,1
+duplicate_sentence_detection,35,0,equivalent,1,0
+duplicate_sentence_detection,36,0,Not equivalent.,0,1
+duplicate_sentence_detection,37,0,equivalent,1,0
+duplicate_sentence_detection,38,0,Not equivalent.,0,1
+duplicate_sentence_detection,39,0,equivalent,1,0
+duplicate_sentence_detection,40,0,Not equivalent.,0,1
+duplicate_sentence_detection,41,0,equivalent,1,0
+duplicate_sentence_detection,42,0,equivalent,1,0
+duplicate_sentence_detection,43,0,Not equivalent.,0,1
+duplicate_sentence_detection,44,0,Not equivalent.,0,1
+duplicate_sentence_detection,45,0,equivalent,1,0
+duplicate_sentence_detection,46,0,equivalent,1,0
+duplicate_sentence_detection,47,0,Not equivalent.,0,1
+duplicate_sentence_detection,48,0,equivalent,1,0
+duplicate_sentence_detection,49,0,equivalent,1,0
+natural_language_inference,0,1,Not entailment.,1,1
+natural_language_inference,1,0,entailment,0,1
+natural_language_inference,2,0,entailment,0,1
+natural_language_inference,3,0,entailment,0,1
+natural_language_inference,4,1,Not entailment,1,1
+natural_language_inference,5,0,entailment,0,1
+natural_language_inference,6,1,entailment,0,0
+natural_language_inference,7,1,Not entailment,1,1
+natural_language_inference,8,0,entailment,0,1
+natural_language_inference,9,0,entailment,0,1
+natural_language_inference,10,0,entailment,0,1
+natural_language_inference,11,0,entailment,0,1
+natural_language_inference,12,0,entailment,0,1
+natural_language_inference,13,1,Not entailment,1,1
+natural_language_inference,14,1,Not entailment,1,1
+natural_language_inference,15,0,entailment,0,1
+natural_language_inference,16,1,Not entailment,1,1
+natural_language_inference,17,1,entailment,0,0
+natural_language_inference,18,0,entailment,0,1
+natural_language_inference,19,1,Entailment,0,0
+natural_language_inference,20,1,not entailment,1,1
+natural_language_inference,21,1,entailment,0,0
+natural_language_inference,22,0,entailment,0,1
+natural_language_inference,23,1,entailment,0,0
+natural_language_inference,24,0,Entailment,0,1
+natural_language_inference,25,0,Entailment,0,1
+natural_language_inference,26,0,Entailment,0,1
+natural_language_inference,27,1,entailment,0,0
+natural_language_inference,28,0,Not entailment.,1,0
+natural_language_inference,29,0,entailment,0,1
+natural_language_inference,30,0,Entailment,0,1
+natural_language_inference,31,0,not entailment,1,0
+natural_language_inference,32,1,Not entailment.,1,1
+natural_language_inference,33,1,not entailment,1,1
+natural_language_inference,34,1,entailment,0,0
+natural_language_inference,35,1,not entailment,1,1
+natural_language_inference,36,0,entailment,0,1
+natural_language_inference,37,1,not entailment,1,1
+natural_language_inference,38,1,not entailment,1,1
+natural_language_inference,39,0,Entailment,0,1
+natural_language_inference,40,1,entailment,0,0
+natural_language_inference,41,0,Not entailment,1,0
+natural_language_inference,42,1,Not entailment,1,1
+natural_language_inference,43,1,not entailment,1,1
+natural_language_inference,44,0,Entailment,0,1
+natural_language_inference,45,0,Entailment,0,1
+natural_language_inference,46,1,entailment,0,0
+natural_language_inference,47,1,not entailment,1,1
+natural_language_inference,48,0,entailment,0,1
+natural_language_inference,49,1,entailment,0,0

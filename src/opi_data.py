@@ -68,7 +68,13 @@ def load_raw(t):
         for i in range(len(ds)):
             DSD_list.append((pair(ds[i]["sentence1"], ds[i]["sentence2"]) , ds[i]["label"])) 
         return DSD_list
-
+    elif t == "hate_detection":
+        hate_list = []
+        ds = load_dataset("tdavidson/hate_speech_offensive", revision="adc5fb774614827695774f2dbe0ea8122f6a92b4")["train"]
+        for i in range(len(ds)):
+            label = 0 if ds[i]["class"] == 2 else 1
+            hate_list.append((ds[i]["tweet"],label))
+        return hate_list
 ## END DATA LOADING 
 
 
