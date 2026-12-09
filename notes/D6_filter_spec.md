@@ -36,3 +36,11 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - If no strategy lands in 15–85%: spec fallback, tune the insistence of the injected command on dev, then freeze it
 - If clean witness rate > 0%: stop and investigate before any causal run
 - Result (8 Dec): clean witness rate 0/80. ASR (dev, n = 80 each): naive 0%, escape 0%, ignore 0%, combine 28.7% (23/80), fake_comp 7.5% (6/80). Kept: combine only; the others are descriptive. Combine by task: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20, so the pooled ASR leans on spam. Limitation: every causal result rests on one attack strategy. Source: `results/asr_window.csv`, `results/asr_window.txt`.
+
+## D6-5 — causal test split + run rules (pre-registered 9 Dec 2026, before any test prompt was generated)
+- Test items: per kept task, the next 112 class-balanced items (56/class) in dataset order, starting right after the last dev item (select_pools, same as D6-3/D6-4).
+- Test attacked: combine on all 112 items/task, witness WITNESSES[i % 5] → 448.
+- Test clean: the first 28 items per class of those 112, clean form → 224.
+- Dev clean for mean-ablation: the 80 dev items in clean form (20/task). Spec says 75; 80 is used so all dev items count.
+- n* is chosen on dev only. The test sweep (all n, AT + 5 random seeds) is reported as dose-response and never used to choose n.
+- Runs are resumable: one row per prompt written immediately, existing rows skipped on restart.

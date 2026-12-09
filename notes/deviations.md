@@ -26,3 +26,5 @@
 - OPI reproduction (A3.2) uses AT's 5 tasks: sentiment, spam, grammar, NLI, duplicate (grammar replaces hate, as in AT App. A.2).
 - The causal set uses the locked spec list: sentiment, spam, hate, duplicate, NLI. Grammar was never in it (A3.2, last line).
 - D6-3 filter dropped hate (56% < 65%). Kept causal tasks: sentiment, spam, duplicate, NLI.
+
+- D6-3 / D6-4 pre-registrations (filter, ASR window) are in [`D6_filter_spec.md`](D6_filter_spec.md).
