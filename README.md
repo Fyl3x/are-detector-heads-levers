@@ -67,6 +67,7 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 - **Saturation:** OPI AUROC is at its ceiling, so this number can't tell detectors apart.
 - **Threshold transfer:** 125 dev prompts are too few to pin down a 1% quantile, which is why the realized test FPR is 2.4%.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
+- Causal results rest on a single attack strategy: combine, the only OPI strategy inside the pre-registered 15–85% ASR window (dev ASR 28.7%, 23/80). Pooled ASR leans on spam (dev successes: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20), so per-task ASR is reported alongside pooled. The window was not widened after seeing results.
 
 ## Reproduce (Windows cmd)
 

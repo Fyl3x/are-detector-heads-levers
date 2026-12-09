@@ -21,3 +21,8 @@
 - What: on top of the pre-registered 5 layer-matched random seeds, draw 1,000 layer-matched random 14-head sets (AT heads excluded, seeds fixed) and compute each one's deepset AUROC.
 - Rule, fixed in advance: AT "beats random on deepset" only if its AUROC ranks in the top 50 of 1,001 (p = rank/1001 < 0.05). Otherwise: "not distinguishable from random heads on deepset".
 - Why: 5 seeds can only give p ≥ 1/6.
+
+## Clarification — task lists (9 Dec 2026, not a deviation)
+- OPI reproduction (A3.2) uses AT's 5 tasks: sentiment, spam, grammar, NLI, duplicate (grammar replaces hate, as in AT App. A.2).
+- The causal set uses the locked spec list: sentiment, spam, hate, duplicate, NLI. Grammar was never in it (A3.2, last line).
+- D6-3 filter dropped hate (56% < 65%). Kept causal tasks: sentiment, spam, duplicate, NLI.
