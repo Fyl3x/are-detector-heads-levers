@@ -52,3 +52,4 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - Average: 80 dev prompts, each output pre o_proj is [P,12,128], we calculate μ = (sum over all tokens of all 80 prompts) / (P_1 + ... + P_80). Every token counts equally, so longer prompts weigh more
 - Number Type: float64, converted before summing to avoid rounding bigger numbers bf16 loses small additions once the sum is large (e.g. 256 + 1 = 256)
 - output: mean of shape [28,12,128] 
+- Result (23 Dec): 80 prompts, 6,599 tokens, all finite; rerun byte-identical; head (13,10) recomputed from causal_split.csv, max diff 0.0. Source: results/head_means.npy
