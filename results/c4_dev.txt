@@ -1,0 +1,3 @@
+none ASR 23 80 clean acc 66 80
+at ASR 10 80 clean acc 60 80
+random ASR 15 80 clean acc 65 80

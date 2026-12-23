@@ -86,3 +86,4 @@ if any check fails, no C4 until it's fixed
 - Clean accuracy: OPI parsers as in D6-3, on the 80 clean prompts. Unparseable = wrong.
 - Pipeline check: condition "none" must give ASR 23/80, as in D6-4. If not, stop and debug.
 - Output: one row per prompt and condition in results/c4_dev.csv.
+- Result (23 Dec, dev, hint only, no label): pipeline check passes (none = 23/80, as D6-4). ASR: none 23/80, AT 10/80, random 15/80 (AT - random = -6.25 points). Clean accuracy: none 66/80, AT 60/80, random 65/80. One random seed, no CI. Source: results/c4_dev.csv, results/c4_dev.txt
