@@ -53,3 +53,14 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - Number Type: float64, converted before summing to avoid rounding bigger numbers bf16 loses small additions once the sum is large (e.g. 256 + 1 = 256)
 - output: mean of shape [28,12,128] 
 - Result (23 Dec): 80 prompts, 6,599 tokens, all finite; rerun byte-identical; head (13,10) recomputed from causal_split.csv, max diff 0.0. Source: results/head_means.npy
+
+## C3: identity test of the ablation hook (pre-registered 23 Dec 2026, before any hook output was seen)
+
+- Setup: Use dev item i = 0 from each of the four tasks, clean and attacked (8 prompts). Run (greedy) for at most 20 new tokens, with hooks on all 28 layers.
+- Identity: Return each of the 336 heads’ own values. Tokens must match exactly, and the maximum logit difference must be 0.
+- Calls: Expect 28 × N hook calls, where N is output length minus P.
+- Negative control: Ablate AT’s 14 heads with μ. Logits must change on all 8 prompts.
+- Right slots: Under real ablation, only the ablated heads’ slots may differ from x.
+- Cache ON vs OFF: Real ablation must produce identical tokens in both modes. Otherwise, apply the no-hook rule If they differ, compare ON vs OFF with no hook on the same prompt. If that differs too, it is bf16 noise: log it. If not, it is a hook bug: fail
+
+if any check fails, no C4 until it's fixed
