@@ -28,3 +28,10 @@
 - D6-3 filter dropped hate (56% < 65%). Kept causal tasks: sentiment, spam, duplicate, NLI.
 
 - D6-3 / D6-4 pre-registrations (filter, ASR window) are in [`D6_filter_spec.md`](D6_filter_spec.md).
+
+
+
+## Clarification: decoding (23 Dec 2026)
+- "Greedy" in D6-3, D6-4 and C3 means do_sample=False with Qwen's default repetition_penalty = 1.1 (from the model's generation_config).
+- Effect: tokens already in the prompt are penalised, including the witness words, so ASR may be lower than with plain greedy.
+- Decision: kept for all causal runs so results stay comparable. To add to the README limitations.

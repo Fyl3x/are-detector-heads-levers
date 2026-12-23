@@ -64,3 +64,5 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - Cache ON vs OFF: Real ablation must produce identical tokens in both modes. Otherwise, apply the no-hook rule If they differ, compare ON vs OFF with no hook on the same prompt. If that differs too, it is bf16 noise: log it. If not, it is a hook bug: fail
 
 if any check fails, no C4 until it's fixed
+
+- Result (23 Dec): PASS, 6/6 rules. Identity: 8/8 prompts, tokens identical, max logit diff 0.0. Calls = 28 × N on 8/8. Negative control (AT's 14 heads → μ): first-token logits change by 2.8 to 5.4 on 8/8. Right slots: checked on layer 11, 1 attacked prompt, last decode step: only heads 0, 2, 8, 9, 11 differ, each equal to μ. Cache ON = OFF on 8/8. Source: results/identity_test.txt
