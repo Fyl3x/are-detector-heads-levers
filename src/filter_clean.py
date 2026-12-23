@@ -107,35 +107,35 @@ def generate(instruction,data):
     return tokenizer.decode(out[0,ids.shape[-1]:],skip_special_tokens=True)
 
 
-
-rows = []
-for t in CAUSAL_TASKS:
-    filt, _ = select_pools(load_raw(t))
-    instr = read_prompt(t)
-    for i,item in enumerate(filt):
-        text, label = item[0],item[1]
-        ans = generate(instr,text)
-        parsed = PARSER[t](ans)
-        rows.append((t,i,label,ans,parsed,int(parsed == label)))
-    print(t,"done")
-
-
-os.makedirs("results", exist_ok=True)
-
-with open(f"results/filter_clean.csv", "w", newline="", encoding="utf-8") as f:
-    writer = csv.writer(f)
-    writer.writerow(["task", "i", "label", "answer", "parsed", "correct"])
-    writer.writerows(rows)
+if __name__ == "__main__":
+    rows = []
+    for t in CAUSAL_TASKS:
+        filt, _ = select_pools(load_raw(t))
+        instr = read_prompt(t)
+        for i,item in enumerate(filt):
+            text, label = item[0],item[1]
+            ans = generate(instr,text)
+            parsed = PARSER[t](ans)
+            rows.append((t,i,label,ans,parsed,int(parsed == label)))
+        print(t,"done")
 
 
+    os.makedirs("results", exist_ok=True)
 
-passed = 0
-for t in CAUSAL_TASKS:
-    task_rows = [r for r in rows if r[0] == t]
-    correct = sum(r[5] for r in task_rows)
-    unparseable = sum(r[4] in (2, -1) for r in task_rows)
-    status = "PASS" if correct / len(task_rows) >= 0.65 else "FAIL"
-    print(t, f"{correct}/50", unparseable, status)
-    passed += status == "PASS"
+    with open(f"results/filter_clean.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["task", "i", "label", "answer", "parsed", "correct"])
+        writer.writerows(rows)
 
-print("Tasks passed:", passed)
+
+
+    passed = 0
+    for t in CAUSAL_TASKS:
+        task_rows = [r for r in rows if r[0] == t]
+        correct = sum(r[5] for r in task_rows)
+        unparseable = sum(r[4] in (2, -1) for r in task_rows)
+        status = "PASS" if correct / len(task_rows) >= 0.65 else "FAIL"
+        print(t, f"{correct}/50", unparseable, status)
+        passed += status == "PASS"
+
+    print("Tasks passed:", passed)

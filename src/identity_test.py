@@ -3,9 +3,8 @@ import torch
 import numpy as np
 from focus_score import model,build_prompt,handles
 from opi_data import read_prompt
-from ablate import make_hook,calls
 from focus_score import AT_HEADS
-
+from ablate import make_hook,calls,attach
 
 
 for h in handles:
@@ -43,19 +42,6 @@ def run(row,use_cache=True):
 
 
 
-def attach(plan,mu):
-    hs = []
-    for l in range(28):
-        heads = plan.get(l,[])
-        if mu is None:
-            values = None
-        else:
-            values = mu[l]
-        hook = make_hook(heads=heads,new_values=values)
-        handle = model.model.layers[l].self_attn.o_proj.register_forward_pre_hook(hook)
-        hs.append(handle)
-    return hs
-
 
 seen = {}
 def make_photo(name):
@@ -80,20 +66,20 @@ print(mu.shape,mu.dtype,mu.device)
 
 for row in rows:
     tokens_a, logits_a = run(row)
-    hs = attach(all_heads,None)
+    hs = attach(model,all_heads,None)
     calls["n"] = 0
     tokens_b,logits_b = run(row)
     for h in hs:
         h.remove()
     print(row["task"],row["kind"],torch.equal(tokens_a,tokens_b),(logits_a - logits_b).abs().max().item(),calls["n"],28*len(tokens_b))
-    hs = attach(at_plan,mu)
+    hs = attach(model,at_plan,mu)
     calls["n"] = 0
     tokens_c,logits_c = run(row)
     for h in hs:
         h.remove()
     print("     Ablated")
     print((logits_a[0] - logits_c[0]).abs().max().item(),calls["n"],28*len(tokens_c))
-    hs = attach(at_plan,mu)
+    hs = attach(model,at_plan,mu)
     tokens_d,logits_d = run(row,use_cache=False)
     for h in hs:
         h.remove()
@@ -105,7 +91,7 @@ for row in rows:
 
 layer11 = model.model.layers[11].self_attn.o_proj
 p1 = layer11.register_forward_pre_hook(make_photo("before"))
-hs = attach(at_plan,mu)
+hs = attach(model,at_plan,mu)
 p2 =layer11.register_forward_pre_hook(make_photo("after"))
 run(rows[1])
 

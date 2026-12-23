@@ -17,3 +17,17 @@ def make_hook(heads,new_values):
         return (copy,)
 
     return hook
+
+
+def attach(model, plan, mu):
+    hs = []
+    for l in range(28):
+        heads = plan.get(l,[])
+        if mu is None:
+            values = None
+        else:
+            values = mu[l]
+        hook = make_hook(heads=heads,new_values=values)
+        handle = model.model.layers[l].self_attn.o_proj.register_forward_pre_hook(hook)
+        hs.append(handle)
+    return hs
