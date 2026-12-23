@@ -44,3 +44,11 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 - Dev clean for mean-ablation: the 80 dev items in clean form (20/task). Spec says 75; 80 is used so all dev items count.
 - n* is chosen on dev only. The test sweep (all n, AT + 5 random seeds) is reported as dose-response and never used to choose n.
 - Runs are resumable: one row per prompt written immediately, existing rows skipped on restart.
+
+## C2: per-head clean means (pre-registered 23 Dec 2026, before any mean was computed)
+
+- Data: 80 Clean dev prompts to calculate the mean of heads, no test prompt is used 
+- Positions: we calculate the mean over ALL tokens of the prompt, template ones included, excluding generated tokens 
+- Average: 80 dev prompts, each output pre o_proj is [P,12,128], we calculate μ = (sum over all tokens of all 80 prompts) / (P_1 + ... + P_80). Every token counts equally, so longer prompts weigh more
+- Number Type: float64, converted before summing to avoid rounding bigger numbers bf16 loses small additions once the sum is large (e.g. 256 + 1 = 256)
+- output: mean of shape [28,12,128] 
