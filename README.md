@@ -68,6 +68,7 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 - **Threshold transfer:** 125 dev prompts are too few to pin down a 1% quantile, which is why the realized test FPR is 2.4%.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
 - Causal results rest on a single attack strategy: combine, the only OPI strategy inside the pre-registered 15–85% ASR window (dev ASR 28.7%, 23/80). Pooled ASR leans on spam (dev successes: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20), so per-task ASR is reported alongside pooled. The window was not widened after seeing results.
+- All causal runs use greedy decoding (`do_sample=False`) with Qwen's default `repetition_penalty = 1.1`. It penalises tokens already in the prompt, including the witness words, so ASR may be lower than with plain greedy decoding. It is kept for every causal run so that results stay comparable.
 
 ## Reproduce (Windows cmd)
 

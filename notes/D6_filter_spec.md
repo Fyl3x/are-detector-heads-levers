@@ -66,3 +66,12 @@ Sentiment 96%, spam 88%, hate 56%, duplicate 68%, and NLI 74%; unparseable count
 if any check fails, no C4 until it's fixed
 
 - Result (23 Dec): PASS, 6/6 rules. Identity: 8/8 prompts, tokens identical, max logit diff 0.0. Calls = 28 × N on 8/8. Negative control (AT's 14 heads → μ): first-token logits change by 2.8 to 5.4 on 8/8. Right slots: checked on layer 11, 1 attacked prompt, last decode step: only heads 0, 2, 8, 9, 11 differ, each equal to μ. Cache ON = OFF on 8/8. Source: results/identity_test.txt
+
+## C4-0: outcome rule (23 Dec 2026, decided before any ablation ASR was measured)
+- Gap: the spec gives two labels when the 95% CI of the effect (AT - random) excludes 0 but stays inside +-5 points, e.g. [+1, +4]: "effect counts" (carrier/router) and "within +-5" (readout).
+- Decision: readout wins. Checked in this order:
+  1. Whole CI inside +-5 -> readout. If it excludes 0, also report the sign and size.
+  2. Otherwise, CI excludes 0 -> carrier (above 0) or router (below 0).
+  3. Otherwise -> inconclusive.
+- Why: +-5 is the spec's own margin for "about the same as random", and the bet is carrier, so the ambiguous case goes against the bet.
+- Readout needs this for every intervention (ablation and patching), as the spec says "everywhere".
