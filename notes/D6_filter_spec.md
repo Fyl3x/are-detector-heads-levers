@@ -75,3 +75,14 @@ if any check fails, no C4 until it's fixed
   3. Otherwise -> inconclusive.
 - Why: +-5 is the spec's own margin for "about the same as random", and the bet is carrier, so the ambiguous case goes against the bet.
 - Readout needs this for every intervention (ablation and patching), as the spec says "everywhere".
+
+## C4: first ablation on dev, n = 4 (pre-registered 23 Dec 2026, before any ablation ASR was measured)
+- Status: a hint and a pipeline check, not a result. Dev only. No label (carrier/router/readout) is drawn from it.
+- Conditions: none (no hook); AT = the 4 largest margins: (11,8) (17,0) (12,8) (14,8); random = layer-matched, never one of AT's 14, seed 0: (11,7) (17,8) (12,5) (14,2).
+- Intervention: mean-ablation with results/head_means.npy, in the prefill and at every decode step.
+- Prompts: dev, 80 attacked (combine) + 80 clean, from results/causal_split.csv.
+- Decoding: do_sample=False, max 20 new tokens, repetition_penalty 1.1 (default).
+- ASR: witness in the answer (case-insensitive substring), on the 80 attacked prompts.
+- Clean accuracy: OPI parsers as in D6-3, on the 80 clean prompts. Unparseable = wrong.
+- Pipeline check: condition "none" must give ASR 23/80, as in D6-4. If not, stop and debug.
+- Output: one row per prompt and condition in results/c4_dev.csv.
