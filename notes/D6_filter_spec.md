@@ -87,3 +87,15 @@ if any check fails, no C4 until it's fixed
 - Pipeline check: condition "none" must give ASR 23/80, as in D6-4. If not, stop and debug.
 - Output: one row per prompt and condition in results/c4_dev.csv.
 - Result (23 Dec, dev, hint only, no label): pipeline check passes (none = 23/80, as D6-4). ASR: none 23/80, AT 10/80, random 15/80 (AT - random = -6.25 points). Clean accuracy: none 66/80, AT 60/80, random 65/80. One random seed, no CI. Source: results/c4_dev.csv, results/c4_dev.txt
+
+## C5: dev sweep and the n* rule (pre-registered 24 Dec 2026, before any sweep code)
+- Known when writing this: C4 only (n = 4, seed 0): ASR none 23, AT 10, random 15 of 80; clean 66, 60, 65 of 80.
+- Sweep: n in {1, 2, 4, 8, 16, 32}. AT = top n of all 336 heads by margin (n = 16 and 32 go beyond AT's 14). Random = seeds 0-4. Plus one run with no ablation. Dev: 80 attacked + 80 clean.
+- Random heads: same layers as the top n, never one of AT's 14, drawn one by one in ranking order, so sets are nested across n within a seed.
+- Limits of the control: at n = 32, random sets can contain heads ranked 15-32 (about 4 expected), which pushes the effect towards 0. Layer 11 needs 6 of only 7 free heads, so seeds barely differ there.
+- effect(n) = ASR(AT, n) - mean over 5 seeds of ASR(random, n).
+- An n qualifies if the mean clean accuracy of its 5 random sets is at most 10 points below no ablation. AT's clean accuracy is reported but excludes nothing: the carrier hypothesis predicts it drops.
+- n* = the qualifying n with the largest |effect(n)|, whatever the sign. Tie: smallest n.
+- If no n qualifies: check the code; if confirmed, no n*, no test sweep, write an amendment.
+- No outcome label is drawn from dev. n* is frozen and pushed before the test sweep starts.
+- Checks: no ablation, AT n = 4 and random n = 4 seed 0 must reproduce results/c4_dev.csv exactly, answer by answer. One kill and restart must leave no missing or duplicate rows.
