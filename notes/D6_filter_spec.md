@@ -114,3 +114,5 @@ if any check fails, no C4 until it's fixed
 - After the label is drawn, n*, the metric and the label rule do not change.
 
 - Result (24 Dec, test): **label = router** (ablation, n = 8). ASR none 28.3, AT 0.0 (0/448), random 14.9. Effect -14.9 points, 95% CI [-17.6, -12.3]. Clean accuracy none 79.5, AT 72.3 [66.5, 78.1], random 77.8; no damage rule triggered. Descriptive: per seed -10.5 to -17.9, all negative; per task dup -18.9, NLI -2.7, sentiment -2.1, spam -35.9; without spam -7.9 [-9.9, -6.0]. The pre-registered bet (carrier) is not supported. Source: results/analyze_test.txt
+
+- Exploratory (24 Dec, after the label, cannot change it): with AT's 8 heads ablated, attacked prompts get well-formed but nearly constant answers whatever the label: 228/448 correct (51%, chance). Clean: spam 49/56, sentiment 47/56, NLI 38/56, duplicate 28/56 (constant on clean too). Ablation stops the witness but does not restore the real task. The constant matches OPI's fake answer only for sentiment. Source: results/read_outputs_test.txt
