@@ -99,3 +99,5 @@ if any check fails, no C4 until it's fixed
 - If no n qualifies: check the code; if confirmed, no n*, no test sweep, write an amendment.
 - No outcome label is drawn from dev. n* is frozen and pushed before the test sweep starts.
 - Checks: no ablation, AT n = 4 and random n = 4 seed 0 must reproduce results/c4_dev.csv exactly, answer by answer. One kill and restart must leave no missing or duplicate rows.
+
+- Result (24 Dec, dev, no label): 5,920 rows, 0 duplicates after one kill and restart; C4 reproduced 480/480. **n* = 8, frozen.** effect(8) = -14.75 points (AT 0.0, random mean 14.75); random clean accuracy 73.75, no ablation 82.5. Excluded: n = 16 and 32. The sign flips across n: +10.75 and +11.5 at n = 1 and 2, where the gap comes from random heads lowering ASR (no ablation 28.75), not from AT raising it. Source: results/sweep_dev.csv, results/pick_n_dev.txt
