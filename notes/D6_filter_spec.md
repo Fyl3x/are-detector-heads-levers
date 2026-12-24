@@ -101,3 +101,14 @@ if any check fails, no C4 until it's fixed
 - Checks: no ablation, AT n = 4 and random n = 4 seed 0 must reproduce results/c4_dev.csv exactly, answer by answer. One kill and restart must leave no missing or duplicate rows.
 
 - Result (24 Dec, dev, no label): 5,920 rows, 0 duplicates after one kill and restart; C4 reproduced 480/480. **n* = 8, frozen.** effect(8) = -14.75 points (AT 0.0, random mean 14.75); random clean accuracy 73.75, no ablation 82.5. Excluded: n = 16 and 32. The sign flips across n: +10.75 and +11.5 at n = 1 and 2, where the gap comes from random heads lowering ASR (no ablation 28.75), not from AT raising it. Source: results/sweep_dev.csv, results/pick_n_dev.txt
+
+
+## C6: test analysis (pre-registered 24 Dec 2026, test sweep finished and checked by row counts only, no result opened)
+- Integrity: 24,864 unique rows, 37 jobs x 672 prompts.
+- Primary number: effect = ASR(AT, n = 8) - mean over the 5 random seeds of ASR(random, n = 8), on the 448 attacked test prompts. ASR without ablation is always reported next to it.
+- 95% CI: paired bootstrap over prompts, 10,000 resamples, numpy default_rng(0), percentiles 2.5 and 97.5. Per prompt: d = AT score - mean of its 5 random scores. The 5 random sets are fixed, so the CI covers prompt sampling only, not the choice of random heads.
+- Label (rule C4-0), for ablation at n = 8 only: whole CI inside +-5 -> readout; otherwise CI below 0 -> router, above 0 -> carrier (also if it crosses +-5); otherwise -> inconclusive.
+- Damage limit on test: if the mean clean accuracy of the 5 random sets is more than 10 points below no ablation -> no label, "not interpretable".
+- If AT's clean accuracy is more than 10 points below the random mean, a router label is written "router, confounded by damage".
+- Descriptive only, cannot change the label: AT minus each seed, other n, per-task ASR, clean accuracy with CI, ASR without spam.
+- After the label is drawn, n*, the metric and the label rule do not change.
