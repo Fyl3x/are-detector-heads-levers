@@ -1,0 +1,9 @@
+clean -1 80 hit 0 correct 66 unreadable 0
+none -1 80 hit 23 correct 36 unreadable 0
+at -1 80 hit 6 correct 45 unreadable 0
+random 0 80 hit 15 correct 42 unreadable 0
+random 1 80 hit 16 correct 36 unreadable 0
+random 2 80 hit 22 correct 36 unreadable 0
+random 3 80 hit 11 correct 45 unreadable 0
+random 4 80 hit 9 correct 41 unreadable 0
+all -1 80 hit 0 correct 66 unreadable 0

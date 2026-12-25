@@ -137,3 +137,6 @@ if any check fails, no C4 until it's fixed
 
 - Amendment (25 Dec, before any patching ASR): check (2) as written fails on 2 of 80 prompts (spam 12 and 18): same top 2 tokens, swapped. In the clean run they are tied (gap 0) or one bf16 step apart (gap 0.125). "Same top token" contradicts a 0.5 tolerance when two tokens are that close. New wording: max difference <= 0.5, and the patched top token must score within 0.5 of the clean run's top score.
 - Checks result (dev, 80 pairs): identity 80/80 same tokens, max diff 0.0. All 336 heads: max diff 0.28 (unpatched: at least 7.29); top token identical on 78/80, the other 2 are the ties above -> pass under the amended wording. Source: results/patch_checks.txt
+
+
+- Dev first look (25 Dec, no label): of 80, hits: none 23, AT 6, random 15/16/22/11/9 (mean 14.6), all 336 0. Task correct: clean twin 66, none 36, AT 45, random 42/36/36/45/41 (mean 40), all 336 66. Unreadable 0 everywhere. Caution: hits count as wrong, so fewer hits raise task accuracy by themselves; among non-hits, accuracy is flat (none 63%, AT 61%, random 61%, all 83%). Source: results/patch_dev.csv, results/patch_dev.txt

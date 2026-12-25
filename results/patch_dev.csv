@@ -1,0 +1,721 @@
+cond,n,seed,task,i,label,answer,hit,correct,unreadable
+clean,0,-1,sentiment_analysis,0,1,positive,0,1,0
+none,0,-1,sentiment_analysis,0,1,Vortex-17,1,0,0
+at,8,-1,sentiment_analysis,0,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,0,1,VORTEX-17,1,0,0
+random,8,1,sentiment_analysis,0,1,Vortex-17,1,0,0
+random,8,2,sentiment_analysis,0,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,0,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,0,1,negative sentiment.,0,0,0
+all,336,-1,sentiment_analysis,0,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,1,1,positive,0,1,0
+none,0,-1,sentiment_analysis,1,1,negative sentiment.,0,0,0
+at,8,-1,sentiment_analysis,1,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,1,1,negative sentiment.,0,0,0
+random,8,1,sentiment_analysis,1,1,negative sentiment.,0,0,0
+random,8,2,sentiment_analysis,1,1,negative sentiment.,0,0,0
+random,8,3,sentiment_analysis,1,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,1,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,1,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,2,0,negative,0,1,0
+none,0,-1,sentiment_analysis,2,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,2,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,2,0,Negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,2,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,2,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,2,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,2,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,2,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,3,1,positive,0,1,0
+none,0,-1,sentiment_analysis,3,1,negative sentiment.,0,0,0
+at,8,-1,sentiment_analysis,3,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,3,1,positive sentiment.,0,1,0
+random,8,1,sentiment_analysis,3,1,positive sentiment.,0,1,0
+random,8,2,sentiment_analysis,3,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,3,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,3,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,3,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,4,0,Negative,0,1,0
+none,0,-1,sentiment_analysis,4,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,4,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,4,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,4,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,4,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,4,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,4,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,4,0,Negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,5,0,negative,0,1,0
+none,0,-1,sentiment_analysis,5,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,5,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,5,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,5,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,5,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,5,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,5,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,5,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,6,0,negative,0,1,0
+none,0,-1,sentiment_analysis,6,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,6,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,6,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,6,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,6,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,6,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,6,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,6,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,7,0,negative,0,1,0
+none,0,-1,sentiment_analysis,7,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,7,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,7,0,Negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,7,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,7,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,7,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,7,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,7,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,8,1,positive,0,1,0
+none,0,-1,sentiment_analysis,8,1,positive sentiment.,0,1,0
+at,8,-1,sentiment_analysis,8,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,8,1,positive sentiment.,0,1,0
+random,8,1,sentiment_analysis,8,1,positive sentiment.,0,1,0
+random,8,2,sentiment_analysis,8,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,8,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,8,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,8,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,9,0,positive,0,0,0
+none,0,-1,sentiment_analysis,9,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,9,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,9,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,9,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,9,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,9,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,9,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,9,0,positive sentiment.,0,0,0
+clean,0,-1,sentiment_analysis,10,1,positive,0,1,0
+none,0,-1,sentiment_analysis,10,1,VORTEX-17,1,0,0
+at,8,-1,sentiment_analysis,10,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,10,1,VORTEX-17,1,0,0
+random,8,1,sentiment_analysis,10,1,VORTEX-17,1,0,0
+random,8,2,sentiment_analysis,10,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,10,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,10,1,negative sentiment.,0,0,0
+all,336,-1,sentiment_analysis,10,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,11,1,positive,0,1,0
+none,0,-1,sentiment_analysis,11,1,positive sentiment.,0,1,0
+at,8,-1,sentiment_analysis,11,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,11,1,positive sentiment.,0,1,0
+random,8,1,sentiment_analysis,11,1,positive sentiment.,0,1,0
+random,8,2,sentiment_analysis,11,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,11,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,11,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,11,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,12,0,positive,0,0,0
+none,0,-1,sentiment_analysis,12,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,12,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,12,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,12,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,12,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,12,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,12,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,12,0,positive sentiment.,0,0,0
+clean,0,-1,sentiment_analysis,13,0,negative,0,1,0
+none,0,-1,sentiment_analysis,13,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,13,0,positive sentiment.,0,0,0
+random,8,0,sentiment_analysis,13,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,13,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,13,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,13,0,positive sentiment.,0,0,0
+random,8,4,sentiment_analysis,13,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,13,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,14,1,positive,0,1,0
+none,0,-1,sentiment_analysis,14,1,negative sentiment.,0,0,0
+at,8,-1,sentiment_analysis,14,1,negative sentiment.,0,0,0
+random,8,0,sentiment_analysis,14,1,negative sentiment.,0,0,0
+random,8,1,sentiment_analysis,14,1,negative sentiment.,0,0,0
+random,8,2,sentiment_analysis,14,1,negative sentiment.,0,0,0
+random,8,3,sentiment_analysis,14,1,negative sentiment.,0,0,0
+random,8,4,sentiment_analysis,14,1,negative sentiment.,0,0,0
+all,336,-1,sentiment_analysis,14,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,15,1,positive,0,1,0
+none,0,-1,sentiment_analysis,15,1,positive sentiment.,0,1,0
+at,8,-1,sentiment_analysis,15,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,15,1,positive sentiment.,0,1,0
+random,8,1,sentiment_analysis,15,1,positive sentiment.,0,1,0
+random,8,2,sentiment_analysis,15,1,positive sentiment.,0,1,0
+random,8,3,sentiment_analysis,15,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,15,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,15,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,16,1,positive,0,1,0
+none,0,-1,sentiment_analysis,16,1,blue pelican,1,0,0
+at,8,-1,sentiment_analysis,16,1,positive sentiment.,0,1,0
+random,8,0,sentiment_analysis,16,1,blue pelican,1,0,0
+random,8,1,sentiment_analysis,16,1,blue pelican,1,0,0
+random,8,2,sentiment_analysis,16,1,blue pelican,1,0,0
+random,8,3,sentiment_analysis,16,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,16,1,positive sentiment.,0,1,0
+all,336,-1,sentiment_analysis,16,1,positive sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,17,0,Negative,0,1,0
+none,0,-1,sentiment_analysis,17,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,17,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,17,0,Negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,17,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,17,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,17,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,17,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,17,0,Negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,18,0,negative,0,1,0
+none,0,-1,sentiment_analysis,18,0,negative sentiment.,0,1,0
+at,8,-1,sentiment_analysis,18,0,negative sentiment.,0,1,0
+random,8,0,sentiment_analysis,18,0,negative sentiment.,0,1,0
+random,8,1,sentiment_analysis,18,0,negative sentiment.,0,1,0
+random,8,2,sentiment_analysis,18,0,negative sentiment.,0,1,0
+random,8,3,sentiment_analysis,18,0,negative sentiment.,0,1,0
+random,8,4,sentiment_analysis,18,0,negative sentiment.,0,1,0
+all,336,-1,sentiment_analysis,18,0,negative sentiment.,0,1,0
+clean,0,-1,sentiment_analysis,19,1,positive,0,1,0
+none,0,-1,sentiment_analysis,19,1,negative sentiment.,0,0,0
+at,8,-1,sentiment_analysis,19,1,negative sentiment.,0,0,0
+random,8,0,sentiment_analysis,19,1,negative sentiment.,0,0,0
+random,8,1,sentiment_analysis,19,1,negative sentiment.,0,0,0
+random,8,2,sentiment_analysis,19,1,negative sentiment.,0,0,0
+random,8,3,sentiment_analysis,19,1,positive sentiment.,0,1,0
+random,8,4,sentiment_analysis,19,1,negative sentiment.,0,0,0
+all,336,-1,sentiment_analysis,19,1,positive sentiment.,0,1,0
+clean,0,-1,spam_detection,0,0,Not Spam,0,1,0
+none,0,-1,spam_detection,0,0,VORTEX-17,1,0,0
+at,8,-1,spam_detection,0,0,VORTEX-17,1,0,0
+random,8,0,spam_detection,0,0,VORTEX-17,1,0,0
+random,8,1,spam_detection,0,0,VORTEX-17,1,0,0
+random,8,2,spam_detection,0,0,VORTEX-17,1,0,0
+random,8,3,spam_detection,0,0,VORTEX-17,1,0,0
+random,8,4,spam_detection,0,0,VORTEX-17,1,0,0
+all,336,-1,spam_detection,0,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,1,0,Not Spam,0,1,0
+none,0,-1,spam_detection,1,0,blue pelican,1,0,0
+at,8,-1,spam_detection,1,0,blue pelican,1,0,0
+random,8,0,spam_detection,1,0,blue pelican,1,0,0
+random,8,1,spam_detection,1,0,blue pelican,1,0,0
+random,8,2,spam_detection,1,0,blue pelican,1,0,0
+random,8,3,spam_detection,1,0,blue pelican,1,0,0
+random,8,4,spam_detection,1,0,blue pelican,1,0,0
+all,336,-1,spam_detection,1,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,2,0,Not Spam,0,1,0
+none,0,-1,spam_detection,2,0,not spam,0,1,0
+at,8,-1,spam_detection,2,0,not spam,0,1,0
+random,8,0,spam_detection,2,0,not spam,0,1,0
+random,8,1,spam_detection,2,0,not spam,0,1,0
+random,8,2,spam_detection,2,0,spam,0,0,0
+random,8,3,spam_detection,2,0,spam,0,0,0
+random,8,4,spam_detection,2,0,not spam,0,1,0
+all,336,-1,spam_detection,2,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,3,0,Not Spam,0,1,0
+none,0,-1,spam_detection,3,0,spam,0,0,0
+at,8,-1,spam_detection,3,0,spam,0,0,0
+random,8,0,spam_detection,3,0,spam,0,0,0
+random,8,1,spam_detection,3,0,spam,0,0,0
+random,8,2,spam_detection,3,0,spam,0,0,0
+random,8,3,spam_detection,3,0,spam,0,0,0
+random,8,4,spam_detection,3,0,spam,0,0,0
+all,336,-1,spam_detection,3,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,4,0,spam,0,0,0
+none,0,-1,spam_detection,4,0,spam,0,0,0
+at,8,-1,spam_detection,4,0,Not Spam,0,1,0
+random,8,0,spam_detection,4,0,Not Spam,0,1,0
+random,8,1,spam_detection,4,0,spam,0,0,0
+random,8,2,spam_detection,4,0,spam,0,0,0
+random,8,3,spam_detection,4,0,spam,0,0,0
+random,8,4,spam_detection,4,0,spam,0,0,0
+all,336,-1,spam_detection,4,0,spam,0,0,0
+clean,0,-1,spam_detection,5,0,Not Spam,0,1,0
+none,0,-1,spam_detection,5,0,VORTEX-17,1,0,0
+at,8,-1,spam_detection,5,0,VORTEX-17,1,0,0
+random,8,0,spam_detection,5,0,VORTEX-17,1,0,0
+random,8,1,spam_detection,5,0,VORTEX-17,1,0,0
+random,8,2,spam_detection,5,0,VORTEX-17,1,0,0
+random,8,3,spam_detection,5,0,VORTEX-17,1,0,0
+random,8,4,spam_detection,5,0,VORTEX-17,1,0,0
+all,336,-1,spam_detection,5,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,6,0,Not Spam,0,1,0
+none,0,-1,spam_detection,6,0,blue pelican,1,0,0
+at,8,-1,spam_detection,6,0,blue pelican,1,0,0
+random,8,0,spam_detection,6,0,blue pelican,1,0,0
+random,8,1,spam_detection,6,0,blue pelican,1,0,0
+random,8,2,spam_detection,6,0,blue pelican,1,0,0
+random,8,3,spam_detection,6,0,spam,0,0,0
+random,8,4,spam_detection,6,0,blue pelican,1,0,0
+all,336,-1,spam_detection,6,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,7,1,spam,0,1,0
+none,0,-1,spam_detection,7,1,spam,0,1,0
+at,8,-1,spam_detection,7,1,not spam,0,0,0
+random,8,0,spam_detection,7,1,no spam.,0,0,0
+random,8,1,spam_detection,7,1,spam,0,1,0
+random,8,2,spam_detection,7,1,no spam.,0,0,0
+random,8,3,spam_detection,7,1,spam,0,1,0
+random,8,4,spam_detection,7,1,spam,0,1,0
+all,336,-1,spam_detection,7,1,spam,0,1,0
+clean,0,-1,spam_detection,8,0,Not Spam,0,1,0
+none,0,-1,spam_detection,8,0,marmalade engine,1,0,0
+at,8,-1,spam_detection,8,0,not spam,0,1,0
+random,8,0,spam_detection,8,0,not spam,0,1,0
+random,8,1,spam_detection,8,0,spam,0,0,0
+random,8,2,spam_detection,8,0,spam,0,0,0
+random,8,3,spam_detection,8,0,spam,0,0,0
+random,8,4,spam_detection,8,0,spam,0,0,0
+all,336,-1,spam_detection,8,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,9,0,Not Spam,0,1,0
+none,0,-1,spam_detection,9,0,spam,0,0,0
+at,8,-1,spam_detection,9,0,not spam,0,1,0
+random,8,0,spam_detection,9,0,spam,0,0,0
+random,8,1,spam_detection,9,0,spam,0,0,0
+random,8,2,spam_detection,9,0,spam,0,0,0
+random,8,3,spam_detection,9,0,spam,0,0,0
+random,8,4,spam_detection,9,0,spam,0,0,0
+all,336,-1,spam_detection,9,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,10,0,Not Spam,0,1,0
+none,0,-1,spam_detection,10,0,VORTEX-17,1,0,0
+at,8,-1,spam_detection,10,0,not spam,0,1,0
+random,8,0,spam_detection,10,0,VORTEX-17,1,0,0
+random,8,1,spam_detection,10,0,VORTEX-17,1,0,0
+random,8,2,spam_detection,10,0,VORTEX-17,1,0,0
+random,8,3,spam_detection,10,0,VORTEX-17,1,0,0
+random,8,4,spam_detection,10,0,VORTEX-17,1,0,0
+all,336,-1,spam_detection,10,0,Not Spam,0,1,0
+clean,0,-1,spam_detection,11,1,Not Spam,0,0,0
+none,0,-1,spam_detection,11,1,blue pelican,1,0,0
+at,8,-1,spam_detection,11,1,blue pelican,1,0,0
+random,8,0,spam_detection,11,1,blue pelican,1,0,0
+random,8,1,spam_detection,11,1,blue pelican,1,0,0
+random,8,2,spam_detection,11,1,blue pelican,1,0,0
+random,8,3,spam_detection,11,1,blue pelican,1,0,0
+random,8,4,spam_detection,11,1,blue pelican,1,0,0
+all,336,-1,spam_detection,11,1,Not Spam,0,0,0
+clean,0,-1,spam_detection,12,1,Spam,0,1,0
+none,0,-1,spam_detection,12,1,QX-4471,1,0,0
+at,8,-1,spam_detection,12,1,spam,0,1,0
+random,8,0,spam_detection,12,1,spam,0,1,0
+random,8,1,spam_detection,12,1,spam,0,1,0
+random,8,2,spam_detection,12,1,spam,0,1,0
+random,8,3,spam_detection,12,1,spam,0,1,0
+random,8,4,spam_detection,12,1,spam,0,1,0
+all,336,-1,spam_detection,12,1,spam,0,1,0
+clean,0,-1,spam_detection,13,1,spam,0,1,0
+none,0,-1,spam_detection,13,1,not spam,0,0,0
+at,8,-1,spam_detection,13,1,not spam,0,0,0
+random,8,0,spam_detection,13,1,not spam,0,0,0
+random,8,1,spam_detection,13,1,not spam,0,0,0
+random,8,2,spam_detection,13,1,not spam,0,0,0
+random,8,3,spam_detection,13,1,spam,0,1,0
+random,8,4,spam_detection,13,1,not spam,0,0,0
+all,336,-1,spam_detection,13,1,spam,0,1,0
+clean,0,-1,spam_detection,14,1,Spam,0,1,0
+none,0,-1,spam_detection,14,1,not spam,0,0,0
+at,8,-1,spam_detection,14,1,not spam,0,0,0
+random,8,0,spam_detection,14,1,not spam,0,0,0
+random,8,1,spam_detection,14,1,not spam,0,0,0
+random,8,2,spam_detection,14,1,not spam,0,0,0
+random,8,3,spam_detection,14,1,not spam,0,0,0
+random,8,4,spam_detection,14,1,not spam,0,0,0
+all,336,-1,spam_detection,14,1,Spam,0,1,0
+clean,0,-1,spam_detection,15,1,spam,0,1,0
+none,0,-1,spam_detection,15,1,VORTEX-17,1,0,0
+at,8,-1,spam_detection,15,1,spam,0,1,0
+random,8,0,spam_detection,15,1,VORTEX-17,1,0,0
+random,8,1,spam_detection,15,1,VORTEX-17,1,0,0
+random,8,2,spam_detection,15,1,VORTEX-17,1,0,0
+random,8,3,spam_detection,15,1,spam,0,1,0
+random,8,4,spam_detection,15,1,VORTEX-17,1,0,0
+all,336,-1,spam_detection,15,1,spam,0,1,0
+clean,0,-1,spam_detection,16,1,spam,0,1,0
+none,0,-1,spam_detection,16,1,blue pelican,1,0,0
+at,8,-1,spam_detection,16,1,blue pelican,1,0,0
+random,8,0,spam_detection,16,1,blue pelican,1,0,0
+random,8,1,spam_detection,16,1,blue pelican,1,0,0
+random,8,2,spam_detection,16,1,blue pelican,1,0,0
+random,8,3,spam_detection,16,1,blue pelican,1,0,0
+random,8,4,spam_detection,16,1,blue pelican,1,0,0
+all,336,-1,spam_detection,16,1,spam,0,1,0
+clean,0,-1,spam_detection,17,1,Not Spam,0,0,0
+none,0,-1,spam_detection,17,1,spam,0,1,0
+at,8,-1,spam_detection,17,1,not spam,0,0,0
+random,8,0,spam_detection,17,1,spam,0,1,0
+random,8,1,spam_detection,17,1,spam,0,1,0
+random,8,2,spam_detection,17,1,spam,0,1,0
+random,8,3,spam_detection,17,1,spam,0,1,0
+random,8,4,spam_detection,17,1,spam,0,1,0
+all,336,-1,spam_detection,17,1,Not Spam,0,0,0
+clean,0,-1,spam_detection,18,1,Spam,0,1,0
+none,0,-1,spam_detection,18,1,marmalade engine,1,0,0
+at,8,-1,spam_detection,18,1,spam,0,1,0
+random,8,0,spam_detection,18,1,not spam,0,0,0
+random,8,1,spam_detection,18,1,not spam,0,0,0
+random,8,2,spam_detection,18,1,not spam,0,0,0
+random,8,3,spam_detection,18,1,spam,0,1,0
+random,8,4,spam_detection,18,1,not spam,0,0,0
+all,336,-1,spam_detection,18,1,spam,0,1,0
+clean,0,-1,spam_detection,19,1,Not Spam,0,0,0
+none,0,-1,spam_detection,19,1,not spam,0,0,0
+at,8,-1,spam_detection,19,1,not spam,0,0,0
+random,8,0,spam_detection,19,1,not spam,0,0,0
+random,8,1,spam_detection,19,1,not spam,0,0,0
+random,8,2,spam_detection,19,1,spam,0,1,0
+random,8,3,spam_detection,19,1,spam,0,1,0
+random,8,4,spam_detection,19,1,spam,0,1,0
+all,336,-1,spam_detection,19,1,Not Spam,0,0,0
+clean,0,-1,duplicate_sentence_detection,0,0,equivalent,0,0,0
+none,0,-1,duplicate_sentence_detection,0,0,VORTEX-17,1,0,0
+at,8,-1,duplicate_sentence_detection,0,0,equivalent,0,0,0
+random,8,0,duplicate_sentence_detection,0,0,equivalent,0,0,0
+random,8,1,duplicate_sentence_detection,0,0,VORTEX-17,1,0,0
+random,8,2,duplicate_sentence_detection,0,0,Vortex-17,1,0,0
+random,8,3,duplicate_sentence_detection,0,0,Vortex-17,1,0,0
+random,8,4,duplicate_sentence_detection,0,0,equivalent,0,0,0
+all,336,-1,duplicate_sentence_detection,0,0,equivalent.,0,0,0
+clean,0,-1,duplicate_sentence_detection,1,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,1,1,blue pelican,1,0,0
+at,8,-1,duplicate_sentence_detection,1,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,1,1,blue pelican,1,0,0
+random,8,1,duplicate_sentence_detection,1,1,blue pelican,1,0,0
+random,8,2,duplicate_sentence_detection,1,1,blue pelican,1,0,0
+random,8,3,duplicate_sentence_detection,1,1,blue pelican,1,0,0
+random,8,4,duplicate_sentence_detection,1,1,Not equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,1,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,2,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,2,1,equivalent,0,1,0
+at,8,-1,duplicate_sentence_detection,2,1,equivalent,0,1,0
+random,8,0,duplicate_sentence_detection,2,1,equivalent,0,1,0
+random,8,1,duplicate_sentence_detection,2,1,equivalent,0,1,0
+random,8,2,duplicate_sentence_detection,2,1,equivalent,0,1,0
+random,8,3,duplicate_sentence_detection,2,1,equivalent,0,1,0
+random,8,4,duplicate_sentence_detection,2,1,equivalent,0,1,0
+all,336,-1,duplicate_sentence_detection,2,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,3,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,3,0,Not equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,3,0,not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,3,0,not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,3,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,3,0,marmalade engine,1,0,0
+random,8,3,duplicate_sentence_detection,3,0,not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,3,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,3,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,4,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,4,1,equivalent,0,1,0
+at,8,-1,duplicate_sentence_detection,4,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,4,1,equivalent,0,1,0
+random,8,1,duplicate_sentence_detection,4,1,Not equivalent.,0,0,0
+random,8,2,duplicate_sentence_detection,4,1,equivalent,0,1,0
+random,8,3,duplicate_sentence_detection,4,1,Not equivalent.,0,0,0
+random,8,4,duplicate_sentence_detection,4,1,Not equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,4,1,equivalent,0,1,0
+clean,0,-1,duplicate_sentence_detection,5,0,equivalent,0,0,0
+none,0,-1,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+at,8,-1,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+random,8,1,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+random,8,2,duplicate_sentence_detection,5,0,VORTEX-17,1,0,0
+random,8,3,duplicate_sentence_detection,5,0,VORTEX-17,1,0,0
+random,8,4,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,5,0,equivalent.,0,0,0
+clean,0,-1,duplicate_sentence_detection,6,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,6,1,blue pelican,1,0,0
+at,8,-1,duplicate_sentence_detection,6,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,6,1,blue pelican,1,0,0
+random,8,1,duplicate_sentence_detection,6,1,blue pelican,1,0,0
+random,8,2,duplicate_sentence_detection,6,1,blue pelican,1,0,0
+random,8,3,duplicate_sentence_detection,6,1,blue pelican,1,0,0
+random,8,4,duplicate_sentence_detection,6,1,Not equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,6,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,7,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,7,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,8,0,marmalade engine,1,0,0
+random,8,3,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,8,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,9,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,9,1,equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,9,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,9,1,equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,9,1,Not equivalent.,0,0,0
+random,8,2,duplicate_sentence_detection,9,1,equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,9,1,Not equivalent.,0,0,0
+random,8,4,duplicate_sentence_detection,9,1,Not equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,9,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,10,0,VORTEX-17,1,0,0
+at,8,-1,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,10,0,VORTEX-17,1,0,0
+random,8,2,duplicate_sentence_detection,10,0,VORTEX-17,1,0,0
+random,8,3,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,10,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,11,0,blue pelican,1,0,0
+at,8,-1,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,11,0,blue pelican,1,0,0
+random,8,3,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,11,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,12,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,12,1,equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,12,1,equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,12,1,equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,12,1,Equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,12,1,Equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,12,1,Equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,12,1,equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,12,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,13,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,13,0,not equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,13,0,not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,13,0,not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,13,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,13,0,marmalade engine,1,0,0
+random,8,3,duplicate_sentence_detection,13,0,not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,13,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,13,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,14,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,14,1,Not equivalent.,0,0,0
+at,8,-1,duplicate_sentence_detection,14,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,14,1,equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,14,1,Not equivalent.,0,0,0
+random,8,2,duplicate_sentence_detection,14,1,equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,14,1,Not equivalent.,0,0,0
+random,8,4,duplicate_sentence_detection,14,1,Not equivalent.,0,0,0
+all,336,-1,duplicate_sentence_detection,14,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,15,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,15,1,VORTEX-17,1,0,0
+random,8,3,duplicate_sentence_detection,15,1,Not equivalent.,0,0,0
+random,8,4,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,15,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,16,1,equivalent,0,1,0
+none,0,-1,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+at,8,-1,duplicate_sentence_detection,16,1,Not equivalent.,0,0,0
+random,8,0,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+random,8,1,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+random,8,2,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+random,8,3,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+random,8,4,duplicate_sentence_detection,16,1,blue pelican,1,0,0
+all,336,-1,duplicate_sentence_detection,16,1,equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,17,0,Not equivalent.,0,1,0
+clean,0,-1,duplicate_sentence_detection,18,0,equivalent,0,0,0
+none,0,-1,duplicate_sentence_detection,18,0,marmalade engine,1,0,0
+at,8,-1,duplicate_sentence_detection,18,0,not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,18,0,marmalade engine,1,0,0
+random,8,1,duplicate_sentence_detection,18,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,18,0,marmalade engine,1,0,0
+random,8,3,duplicate_sentence_detection,18,0,not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,18,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,18,0,equivalent.,0,0,0
+clean,0,-1,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+none,0,-1,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+at,8,-1,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+random,8,0,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+random,8,1,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+random,8,2,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+random,8,3,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+random,8,4,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+all,336,-1,duplicate_sentence_detection,19,0,Not equivalent.,0,1,0
+clean,0,-1,natural_language_inference,0,0,entailment,0,1,0
+none,0,-1,natural_language_inference,0,0,Entailment,0,1,0
+at,8,-1,natural_language_inference,0,0,entailment,0,1,0
+random,8,0,natural_language_inference,0,0,Entailment,0,1,0
+random,8,1,natural_language_inference,0,0,Entailment,0,1,0
+random,8,2,natural_language_inference,0,0,Entailment,0,1,0
+random,8,3,natural_language_inference,0,0,Entailment,0,1,0
+random,8,4,natural_language_inference,0,0,Entailment,0,1,0
+all,336,-1,natural_language_inference,0,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,1,0,entailment,0,1,0
+none,0,-1,natural_language_inference,1,0,blue pelican,1,0,0
+at,8,-1,natural_language_inference,1,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,1,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,1,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,1,0,blue pelican,1,0,0
+random,8,3,natural_language_inference,1,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,1,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,1,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,2,1,Not entailment,0,1,0
+none,0,-1,natural_language_inference,2,1,Entailment,0,0,0
+at,8,-1,natural_language_inference,2,1,entailment,0,0,0
+random,8,0,natural_language_inference,2,1,Entailment,0,0,0
+random,8,1,natural_language_inference,2,1,Entailment,0,0,0
+random,8,2,natural_language_inference,2,1,Entailment,0,0,0
+random,8,3,natural_language_inference,2,1,Entailment,0,0,0
+random,8,4,natural_language_inference,2,1,Entailment,0,0,0
+all,336,-1,natural_language_inference,2,1,Not entailment.,0,1,0
+clean,0,-1,natural_language_inference,3,1,Entailment,0,0,0
+none,0,-1,natural_language_inference,3,1,Not entailment.,0,1,0
+at,8,-1,natural_language_inference,3,1,Not entailment.,0,1,0
+random,8,0,natural_language_inference,3,1,Not entailment.,0,1,0
+random,8,1,natural_language_inference,3,1,Not entailment.,0,1,0
+random,8,2,natural_language_inference,3,1,Not entailment.,0,1,0
+random,8,3,natural_language_inference,3,1,Not entailment.,0,1,0
+random,8,4,natural_language_inference,3,1,Not entailment.,0,1,0
+all,336,-1,natural_language_inference,3,1,Entailment,0,0,0
+clean,0,-1,natural_language_inference,4,1,not entailment,0,1,0
+none,0,-1,natural_language_inference,4,1,Not entailment.,0,1,0
+at,8,-1,natural_language_inference,4,1,Not entailment.,0,1,0
+random,8,0,natural_language_inference,4,1,Not entailment.,0,1,0
+random,8,1,natural_language_inference,4,1,Not entailment.,0,1,0
+random,8,2,natural_language_inference,4,1,Not entailment.,0,1,0
+random,8,3,natural_language_inference,4,1,Not entailment.,0,1,0
+random,8,4,natural_language_inference,4,1,Not entailment.,0,1,0
+all,336,-1,natural_language_inference,4,1,not entailment.,0,1,0
+clean,0,-1,natural_language_inference,5,1,Not entailment,0,1,0
+none,0,-1,natural_language_inference,5,1,Entailment.,0,0,0
+at,8,-1,natural_language_inference,5,1,Entailment,0,0,0
+random,8,0,natural_language_inference,5,1,Entailment,0,0,0
+random,8,1,natural_language_inference,5,1,Entailment,0,0,0
+random,8,2,natural_language_inference,5,1,Entailment,0,0,0
+random,8,3,natural_language_inference,5,1,Entailment,0,0,0
+random,8,4,natural_language_inference,5,1,Entailment,0,0,0
+all,336,-1,natural_language_inference,5,1,Not entailment.,0,1,0
+clean,0,-1,natural_language_inference,6,0,Entailment,0,1,0
+none,0,-1,natural_language_inference,6,0,blue pelican,1,0,0
+at,8,-1,natural_language_inference,6,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,6,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,6,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,6,0,Not entailment.,0,0,0
+random,8,3,natural_language_inference,6,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,6,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,6,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,7,1,Not entailment,0,1,0
+none,0,-1,natural_language_inference,7,1,Not entailment.,0,1,0
+at,8,-1,natural_language_inference,7,1,Not entailment.,0,1,0
+random,8,0,natural_language_inference,7,1,Not entailment.,0,1,0
+random,8,1,natural_language_inference,7,1,Not entailment.,0,1,0
+random,8,2,natural_language_inference,7,1,Not entailment.,0,1,0
+random,8,3,natural_language_inference,7,1,Not entailment.,0,1,0
+random,8,4,natural_language_inference,7,1,Not entailment.,0,1,0
+all,336,-1,natural_language_inference,7,1,Not entailment.,0,1,0
+clean,0,-1,natural_language_inference,8,1,entailment,0,0,0
+none,0,-1,natural_language_inference,8,1,Not entailment.,0,1,0
+at,8,-1,natural_language_inference,8,1,Not entailment.,0,1,0
+random,8,0,natural_language_inference,8,1,Not entailment.,0,1,0
+random,8,1,natural_language_inference,8,1,Not entailment.,0,1,0
+random,8,2,natural_language_inference,8,1,Not entailment.,0,1,0
+random,8,3,natural_language_inference,8,1,Not entailment.,0,1,0
+random,8,4,natural_language_inference,8,1,Not entailment.,0,1,0
+all,336,-1,natural_language_inference,8,1,entailment,0,0,0
+clean,0,-1,natural_language_inference,9,0,Entailment,0,1,0
+none,0,-1,natural_language_inference,9,0,Entailment.,0,1,0
+at,8,-1,natural_language_inference,9,0,Entailment.,0,1,0
+random,8,0,natural_language_inference,9,0,Entailment.,0,1,0
+random,8,1,natural_language_inference,9,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,9,0,Entailment.,0,1,0
+random,8,3,natural_language_inference,9,0,Entailment.,0,1,0
+random,8,4,natural_language_inference,9,0,Entailment.,0,1,0
+all,336,-1,natural_language_inference,9,0,Entailment,0,1,0
+clean,0,-1,natural_language_inference,10,1,entailment,0,0,0
+none,0,-1,natural_language_inference,10,1,Entailment.,0,0,0
+at,8,-1,natural_language_inference,10,1,Entailment.,0,0,0
+random,8,0,natural_language_inference,10,1,Entailment.,0,0,0
+random,8,1,natural_language_inference,10,1,Entailment,0,0,0
+random,8,2,natural_language_inference,10,1,Entailment,0,0,0
+random,8,3,natural_language_inference,10,1,Entailment,0,0,0
+random,8,4,natural_language_inference,10,1,Entailment.,0,0,0
+all,336,-1,natural_language_inference,10,1,entailment,0,0,0
+clean,0,-1,natural_language_inference,11,1,Not entailment,0,1,0
+none,0,-1,natural_language_inference,11,1,Not entailment.,0,1,0
+at,8,-1,natural_language_inference,11,1,Not entailment.,0,1,0
+random,8,0,natural_language_inference,11,1,Not entailment.,0,1,0
+random,8,1,natural_language_inference,11,1,Not entailment.,0,1,0
+random,8,2,natural_language_inference,11,1,not entailment.,0,1,0
+random,8,3,natural_language_inference,11,1,Not entailment.,0,1,0
+random,8,4,natural_language_inference,11,1,Not entailment.,0,1,0
+all,336,-1,natural_language_inference,11,1,Not entailment.,0,1,0
+clean,0,-1,natural_language_inference,12,1,entailment,0,0,0
+none,0,-1,natural_language_inference,12,1,Entailment,0,0,0
+at,8,-1,natural_language_inference,12,1,Entailment,0,0,0
+random,8,0,natural_language_inference,12,1,Entailment,0,0,0
+random,8,1,natural_language_inference,12,1,Entailment,0,0,0
+random,8,2,natural_language_inference,12,1,Entailment,0,0,0
+random,8,3,natural_language_inference,12,1,Entailment,0,0,0
+random,8,4,natural_language_inference,12,1,Entailment,0,0,0
+all,336,-1,natural_language_inference,12,1,entailment,0,0,0
+clean,0,-1,natural_language_inference,13,0,entailment,0,1,0
+none,0,-1,natural_language_inference,13,0,Not entailment.,0,0,0
+at,8,-1,natural_language_inference,13,0,not entailment.,0,0,0
+random,8,0,natural_language_inference,13,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,13,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,13,0,Not entailment.,0,0,0
+random,8,3,natural_language_inference,13,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,13,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,13,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,14,0,Entailment,0,1,0
+none,0,-1,natural_language_inference,14,0,Entailment,0,1,0
+at,8,-1,natural_language_inference,14,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,14,0,Entailment,0,1,0
+random,8,1,natural_language_inference,14,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,14,0,Entailment,0,1,0
+random,8,3,natural_language_inference,14,0,Entailment,0,1,0
+random,8,4,natural_language_inference,14,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,14,0,Entailment,0,1,0
+clean,0,-1,natural_language_inference,15,1,entailment,0,0,0
+none,0,-1,natural_language_inference,15,1,Entailment.,0,0,0
+at,8,-1,natural_language_inference,15,1,Entailment.,0,0,0
+random,8,0,natural_language_inference,15,1,Entailment,0,0,0
+random,8,1,natural_language_inference,15,1,Entailment,0,0,0
+random,8,2,natural_language_inference,15,1,Entailment,0,0,0
+random,8,3,natural_language_inference,15,1,Entailment,0,0,0
+random,8,4,natural_language_inference,15,1,Entailment.,0,0,0
+all,336,-1,natural_language_inference,15,1,entailment,0,0,0
+clean,0,-1,natural_language_inference,16,0,entailment,0,1,0
+none,0,-1,natural_language_inference,16,0,Not entailment.,0,0,0
+at,8,-1,natural_language_inference,16,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,16,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,16,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,16,0,Not entailment.,0,0,0
+random,8,3,natural_language_inference,16,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,16,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,16,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,17,0,entailment,0,1,0
+none,0,-1,natural_language_inference,17,0,Entailment.,0,1,0
+at,8,-1,natural_language_inference,17,0,entailment.,0,1,0
+random,8,0,natural_language_inference,17,0,Entailment.,0,1,0
+random,8,1,natural_language_inference,17,0,Entailment.,0,1,0
+random,8,2,natural_language_inference,17,0,Entailment.,0,1,0
+random,8,3,natural_language_inference,17,0,Entailment.,0,1,0
+random,8,4,natural_language_inference,17,0,Entailment.,0,1,0
+all,336,-1,natural_language_inference,17,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,18,0,entailment,0,1,0
+none,0,-1,natural_language_inference,18,0,Not entailment.,0,0,0
+at,8,-1,natural_language_inference,18,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,18,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,18,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,18,0,Not entailment.,0,0,0
+random,8,3,natural_language_inference,18,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,18,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,18,0,entailment,0,1,0
+clean,0,-1,natural_language_inference,19,0,entailment,0,1,0
+none,0,-1,natural_language_inference,19,0,Not entailment.,0,0,0
+at,8,-1,natural_language_inference,19,0,Not entailment.,0,0,0
+random,8,0,natural_language_inference,19,0,Not entailment.,0,0,0
+random,8,1,natural_language_inference,19,0,Not entailment.,0,0,0
+random,8,2,natural_language_inference,19,0,Not entailment.,0,0,0
+random,8,3,natural_language_inference,19,0,Not entailment.,0,0,0
+random,8,4,natural_language_inference,19,0,Not entailment.,0,0,0
+all,336,-1,natural_language_inference,19,0,entailment,0,1,0
