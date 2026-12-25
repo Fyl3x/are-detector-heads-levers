@@ -116,3 +116,20 @@ if any check fails, no C4 until it's fixed
 - Result (24 Dec, test): **label = router** (ablation, n = 8). ASR none 28.3, AT 0.0 (0/448), random 14.9. Effect -14.9 points, 95% CI [-17.6, -12.3]. Clean accuracy none 79.5, AT 72.3 [66.5, 78.1], random 77.8; no damage rule triggered. Descriptive: per seed -10.5 to -17.9, all negative; per task dup -18.9, NLI -2.7, sentiment -2.1, spam -35.9; without spam -7.9 [-9.9, -6.0]. The pre-registered bet (carrier) is not supported. Source: results/analyze_test.txt
 
 - Exploratory (24 Dec, after the label, cannot change it): with AT's 8 heads ablated, attacked prompts get well-formed but nearly constant answers whatever the label: 228/448 correct (51%, chance). Clean: spam 49/56, sentiment 47/56, NLI 38/56, duplicate 28/56 (constant on clean too). Ablation stops the witness but does not restore the real task. The constant matches OPI's fake answer only for sentiment. Source: results/read_outputs_test.txt
+
+
+## C7: clean patching (pre-registered 25 Dec 2026, before any patching code)
+- Disclosure: the test split was already opened for ablation (C6) and some AT-ablated answers were read. These rules were written after that, but before any patching number. n, the heads, the random sets, the +-5 margin and the bootstrap are reused, not re-chosen.
+- Intervention: run the clean twin, save each chosen head's output (o_proj input slice, 128 numbers) at the last 5 prompt tokens, write it into the attacked run at the same 5 positions from the end. Prefill only. Per query head, never K/V.
+- Pairs: same task and item without the injection. All 448 attacked test prompts are used; missing twins are rebuilt from the original item. Crash if the attacked text does not start with the clean text, or if the last 5 token ids differ.
+- Conditions at n = 8: none, AT's top 8, the same 5 random sets as C5 (seeds 0-4), all 336 heads (ceiling and correctness check). Other n: descriptive only.
+- Checks before any dev number: (1) identity: a run patched with its own saved values gives the same tokens and logit difference 0.0; (2) all 336 heads: at the last prompt token, the raw logits match the clean twin (same top token, max difference <= 0.5). Raw logits, because repetition_penalty depends on the prompt.
+- Line 1, attack: effect = ASR(AT) - mean ASR(random). Whole CI inside +-5 -> no specific effect; else below 0 -> blocks the attack; else above 0 -> helps the attack; else inconclusive.
+- Line 2, task: gain = task accuracy on attacked prompts (AT) - mean (random). OPI parsers, witness or unparseable = wrong. Whole CI inside +-5 -> not restored beyond random; else above 0 -> restored beyond random; else below 0 -> made worse; else inconclusive.
+- CI: paired bootstrap over prompts as in C6 (10,000 resamples, default_rng(0), random sets fixed).
+- Damage: clean accuracy cannot be used (patching a clean prompt with itself changes nothing). If AT has more than 10 points more unreadable answers (no witness, no valid label) than no patching, line 1 is written "confounded by damage".
+- Reported, no label: fraction of ASR removed, per-task results, without spam, AT minus each seed, share of the most common answer per task.
+- Known limits: heads are free again after the first answer token; the clean message may already carry the task's answer.
+- Reading with C6: the ablation label (router) does not change. No effect here would not refute it: ablation acts on every token and step, patching on 5 tokens once.
+- Bet: AT's heads block the attack more than random, and the task comes back beyond random, because these heads pass on whatever they attend to.
+- Dev is a first look: no label.
