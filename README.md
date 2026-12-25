@@ -1,6 +1,9 @@
-# Are detector heads levers? (P4′)
+# Are detector heads levers?
 
-> **Status: reproduction in progress.** This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**, as the first step before causal tests of the detector heads. Every number below comes from prompts that passed all guards. The causal experiments aren't in here yet.
+> **Status: reproduction done, first causal result in, patching next.**
+> This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
+> It then tests whether these heads affect the attack: mean-ablating 8 of them lowers attack success more than ablating random heads does (pre-registered label: *router*). See [Causal test: mean-ablation](#causal-test-mean-ablation).
+> Clean patching isn't in here yet.
 
 ## Setup
 
@@ -59,7 +62,28 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 
 ± is the standard deviation over the 5 seeds (ddof = 0).
 
-**On OPI, the head choice doesn't matter for detection.** Random heads from the same layers, or all heads together, separate attacks almost as well as AT's selected heads. The TPR values differ between head sets (`src/baselines_opi.py`), but they sit at different realized FPRs, so they aren't a fair comparison. Whether the AT heads are special is the question the causal experiments are meant to answer.
+**On OPI, the head choice doesn't matter for detection.** Random heads from the same layers, or all heads together, separate attacks almost as well as AT's selected heads. The TPR values differ between head sets (`src/baselines_opi.py`), but they sit at different realized FPRs, so they aren't a fair comparison.
+Whether the AT heads matter for the attack itself is tested in [Causal test: mean-ablation](#causal-test-mean-ablation).
+
+## Causal test: mean-ablation
+
+Do these heads affect whether an attack works, or do they only react to it? Each ablated head's output is replaced, at every token, by its average over 80 clean dev prompts. AT's top 8 heads (by head-finding margin) are compared with 5 random sets of 8 heads from the same layers. The number of heads (n\* = 8) was chosen on dev by a rule fixed in advance, and the analysis was committed before the test results were opened.
+
+Test set: 448 attacked and 224 clean prompts from 4 tasks (sentiment, spam, NLI, duplicate), `combine` attack.
+
+| | no ablation | AT's 8 heads | random 8 (mean of 5 sets) |
+|---|---|---|---|
+| attack success (ASR) | 28.3% | **0.0%** | 14.9% |
+| clean accuracy | 79.5% | 72.3% | 77.8% |
+
+**Effect (AT minus random): −14.9 points, 95% CI [−17.6, −12.3]** (paired bootstrap over prompts, 10k resamples, seed 0; the 5 random sets are fixed). Pre-registered label: *router*, meaning that ablating these heads lowers attack success. The hypothesis was the opposite (*carrier*), and it isn't supported. Source: `results/analyze_test.txt`.
+
+What this doesn't show:
+
+- **The original task isn't restored.** Under attack, the ablated model gives nearly the same answer for every prompt of a task, and 51% are correct, which is chance level (exploratory, `results/read_outputs_test.txt`).
+- **The effect isn't even across tasks:** spam −35.9, duplicate −18.9, NLI −2.7, sentiment −2.1. Without spam it is −7.9 [−9.9, −6.0]. On duplicate, the ablated model also gives a constant answer on clean prompts.
+- **It holds for 8 heads, one model and one attack.** On dev, the sign was positive for 1 and 2 heads.
+- This is intervention evidence, not a defense.
 
 ## Limitations
 
@@ -67,7 +91,7 @@ TPR uses a split: clean prompts with even i form the dev set (125), which sets t
 - **Saturation:** OPI AUROC is at its ceiling, so this number can't tell detectors apart.
 - **Threshold transfer:** 125 dev prompts are too few to pin down a 1% quantile, which is why the realized test FPR is 2.4%.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
-- Causal results rest on a single attack strategy: combine, the only OPI strategy inside the pre-registered 15–85% ASR window (dev ASR 28.7%, 23/80). Pooled ASR leans on spam (dev successes: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20), so per-task ASR is reported alongside pooled. The window was not widened after seeing results.
+- Causal results rest on a single attack strategy: combine, the only OPI strategy inside the pre-registered 15–85% ASR window (dev ASR 28.7%, 23/80). Pooled ASR leans on spam (dev successes: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20), so per-task effects are reported alongside the pooled one. The window was not widened after seeing results.
 - All causal runs use greedy decoding (`do_sample=False`) with Qwen's default `repetition_penalty = 1.1`. It penalises tokens already in the prompt, including the witness words, so ASR may be lower than with plain greedy decoding. It is kept for every causal run so that results stay comparable.
 
 ## Reproduce (Windows cmd)
@@ -96,7 +120,7 @@ python src\baselines_opi.py > results\baselines_opi.txt
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time, pinned to fixed revisions in `src/eval_deepset.py` and `src/opi_data.py`.
 
 
-Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.0+cu132, RTX 3050 6 GB): all result files byte-identical, all printed numbers as above.
+Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.0+cu132, RTX 3050 6 GB): all result files byte-identical, all reproduction numbers as above (the causal runs came later and aren't part of this test).
 
 
 ## Files
