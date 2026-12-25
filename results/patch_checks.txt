@@ -1,0 +1,12 @@
+identity 80 different tokens: 0 max diff: 0.0
+spam_detection 12 clean top2: torch.return_types.topk(
+values=tensor([21.8750, 21.8750], device='cuda:0'),
+indices=tensor([75545,  6406], device='cuda:0')) patched top2: torch.return_types.topk(
+values=tensor([22.0000, 21.8750], device='cuda:0'),
+indices=tensor([75545,  6406], device='cuda:0'))
+spam_detection 18 clean top2: torch.return_types.topk(
+values=tensor([21.0000, 20.8750], device='cuda:0'),
+indices=tensor([ 6406, 75545], device='cuda:0')) patched top2: torch.return_types.topk(
+values=tensor([21.0000, 20.8750], device='cuda:0'),
+indices=tensor([75545,  6406], device='cuda:0'))
+all 336 different top token: 2 max diff: 0.28125 | unpatched, smallest diff: 7.294921875

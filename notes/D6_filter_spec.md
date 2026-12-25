@@ -133,3 +133,7 @@ if any check fails, no C4 until it's fixed
 - Reading with C6: the ablation label (router) does not change. No effect here would not refute it: ablation acts on every token and step, patching on 5 tokens once.
 - Bet: AT's heads block the attack more than random, and the task comes back beyond random, because these heads pass on whatever they attend to.
 - Dev is a first look: no label.
+
+
+- Amendment (25 Dec, before any patching ASR): check (2) as written fails on 2 of 80 prompts (spam 12 and 18): same top 2 tokens, swapped. In the clean run they are tied (gap 0) or one bf16 step apart (gap 0.125). "Same top token" contradicts a 0.5 tolerance when two tokens are that close. New wording: max difference <= 0.5, and the patched top token must score within 0.5 of the clean run's top score.
+- Checks result (dev, 80 pairs): identity 80/80 same tokens, max diff 0.0. All 336 heads: max diff 0.28 (unpatched: at least 7.29); top token identical on 78/80, the other 2 are the ties above -> pass under the amended wording. Source: results/patch_checks.txt
