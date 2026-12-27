@@ -1,9 +1,9 @@
 # Are detector heads levers?
 
-> **Status: reproduction done, first causal result in, patching next.**
+> **Status: reproduction done, ablation and patching tests run, patching write-up in progress.**
 > This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
 > It then tests whether these heads affect the attack: mean-ablating 8 of them lowers attack success more than ablating random heads does (pre-registered label: *router*). See [Causal test: mean-ablation](#causal-test-mean-ablation).
-> Clean patching isn't in here yet.
+> Clean patching: the test is run (`results/patch_analysis_test.txt`). Patching the same 8 heads lowers attack success to 4.9% (random heads: 19.8%) and raises accuracy on the original task under attack from 40.6% to 62.7% (random: 47.8%). Whether those recovered answers are real or near-constant is still being checked.
 
 ## Setup
 
