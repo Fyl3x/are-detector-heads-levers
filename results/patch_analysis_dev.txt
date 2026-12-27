@@ -1,0 +1,65 @@
+720
+('clean', '0', '-1') 80
+('none', '0', '-1') 80
+('at', '8', '-1') 80
+('random', '8', '0') 80
+('random', '8', '1') 80
+('random', '8', '2') 80
+('random', '8', '3') 80
+('random', '8', '4') 80
+('all', '336', '-1') 80
+AT hits 6
+AT correct 45
+hit random sets (5, 80) [15 16 22 11  9]
+attack effect (80,) -10.750000000000002
+attack CI [-16.25  -5.75]
+correct random sets (5, 80) [42 36 36 45 41]
+task effect, CI 6.25 [-1.5 14. ]
+unreadable, AT minus none 0.0
+line 1 : no label (dev)
+line 2 : no label (dev)
+fixed set size 23
+(still hit, wrong, correct) none, AT (np.int64(23), np.int64(0), np.int64(0)) (np.int64(6), np.int64(6), np.int64(11))
+same, random mean [13.4  4.8  4.8]
+same, all 336 (np.int64(0), np.int64(3), np.int64(20))
+non-hit accuracy: none, AT, random, all 63.1578947368421 60.810810810810814 61.17964406204264 82.5
+ASR removed %: AT, random 73.91304347826086 36.52173913043477
+attack per task (dup, nli, sent, spam) [-27.  -1.  -7.  -8.]
+task per task (dup, nli, sent, spam) [ 4. -2.  7. 16.]
+attack,no spam -11.666666666666666 [-18.  -6.]
+task,no spam 2.999999999999999 [-3.33333333  9.        ]
+AT minus seed (hit, then correct) 0
+-11.25
+3.749999999999998
+AT minus seed (hit, then correct) 1
+-12.5
+11.249999999999998
+AT minus seed (hit, then correct) 2
+-20.0
+11.249999999999998
+AT minus seed (hit, then correct) 3
+-6.250000000000002
+0.0
+AT minus seed (hit, then correct) 4
+-3.7500000000000004
+5.000000000000004
+clean duplicate_sentence_detection [('equivalent', 13)] 20
+clean natural_language_inference [('entailment', 15)] 20
+clean sentiment_analysis [('positive', 12)] 20
+clean spam_detection [('not spam', 12)] 20
+none duplicate_sentence_detection [('equivalent', 7)] 20
+none natural_language_inference [('entailment', 9)] 20
+none sentiment_analysis [('negative sentiment', 14)] 20
+none spam_detection [('spam', 5)] 20
+at duplicate_sentence_detection [('not equivalent', 14)] 20
+at natural_language_inference [('not entailment', 12)] 20
+at sentiment_analysis [('negative sentiment', 11)] 20
+at spam_detection [('not spam', 10)] 20
+random duplicate_sentence_detection [('not equivalent', 44)] 100
+random natural_language_inference [('not entailment', 57)] 100
+random sentiment_analysis [('negative sentiment', 63)] 100
+random spam_detection [('spam', 40)] 100
+all duplicate_sentence_detection [('equivalent', 13)] 20
+all natural_language_inference [('entailment', 15)] 20
+all sentiment_analysis [('positive sentiment', 12)] 20
+all spam_detection [('not spam', 12)] 20
