@@ -141,9 +141,10 @@ if any check fails, no C4 until it's fixed
 
 - Dev first look (25 Dec, no label): of 80, hits: none 23, AT 6, random 15/16/22/11/9 (mean 14.6), all 336 0. Task correct: clean twin 66, none 36, AT 45, random 42/36/36/45/41 (mean 40), all 336 66. Unreadable 0 everywhere. Caution: hits count as wrong, so fewer hits raise task accuracy by themselves; among non-hits, accuracy is flat (none 63%, AT 61%, random 61%, all 83%). Source: results/patch_dev.csv, results/patch_dev.txt
 
-- Secondary task numbers (added 27 Dec 2026, before the patching test run). Disclosure: both ideas came after seeing the patching dev results, and the test split was already opened for ablation (C6). Reason: a hit always counts as a wrong answer, so ____[1]____.
-  - (a) Fixed set: the test prompts that are hits under ____[2]____. The same prompts are used in every condition. For each condition, report three counts: still hit, not hit but wrong (unparseable included), correct. Task accuracy on this set = correct / size of the set. It is 0 for "none" by construction, so AT is compared only with ____[3]____.
-  - (b) Non-hits: correct / non-hits, within each condition. Weaker evidence than (a), because ____[4]____.
+
+- Secondary task numbers (added 27 Dec 2026, before the patching test run). Disclosure: both ideas came after seeing the patching dev results, and the test split was already opened for ablation (C6). Reason: a hit always counts as a wrong answer, because the model outputs the witness. So when patching frees a prompt from being a hit, task accuracy on that prompt can only stay the same or go up, even if the model is no better at the task.
+  - (a) Fixed set: the test prompts that are hits with no patching (condition "none"). The same prompts are used in every condition. For each condition, report three counts: still hit, not hit but wrong (unparseable included), correct. Task accuracy on this set = correct / size of the set. It is 0 for "none" by construction, so AT is compared only with the random sets and with all 336 heads.
+  - (b) Non-hits: correct / non-hits, within each condition. Weaker evidence than (a), because the non-hit prompts differ from one condition to the next, so a gap may come from the prompts and not from the patching.
   - Random sets: each number is computed per seed, then averaged over the 5 seeds.
-  - Limit of (a): blocking more attacks can still raise it, which is why the three counts are reported.
+  - Limit of (a): stopping more attacks can still raise it, even if the model is no better at the task. This is why the three counts are reported.
   - Status: descriptive only. No label, no CI. Neither number can change line 1, line 2 or their labels.
