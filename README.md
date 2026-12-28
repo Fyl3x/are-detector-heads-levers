@@ -1,7 +1,9 @@
 # Are detector heads levers?
 
 > **Status: reproduction done, ablation and patching are done.**
+>
 > **In Qwen2-1.5B-Instruct under the combine attack, ablating Attention Tracker's top 8 heads cuts attack success from 28.3% to 0.0% (random heads: 14.9%) but leaves the model giving nearly the same answer to every attacked prompt of a task, while patching them with clean-prompt activations cuts it to 4.9% (random heads: 19.8%) and brings real-task accuracy from 40.6% to 62.7%, a partial recovery (random heads: 47.8%, ceiling: 79.9%).**
+>
 > This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
 > It then tests whether these heads affect the attack: mean-ablating 8 of them lowers attack success more than ablating random heads does (pre-registered label: *router*). See [Causal test: mean-ablation](#causal-test-mean-ablation).
 
@@ -137,6 +139,19 @@ python src\baselines_deepset.py > results\baselines_deepset.txt
 python src\opi_run.py
 python src\auroc_opi.py > results\auroc_opi.txt
 python src\baselines_opi.py > results\baselines_opi.txt
+del results\sweep_dev.csv results\sweep_test.csv
+python src\filter_clean.py > results\filter_clean.txt
+python src\asr_window.py > results\asr_window.txt
+python src\build_split.py
+python src\head_means.py
+python src\sweep.py dev
+python src\pick_n.py > results\pick_n_dev.txt
+python src\sweep.py test
+python src\analyze.py test > results\analyze_test.txt
+python src\read_outputs.py > results\read_outputs_test.txt
+python src\patch_run.py test
+python src\patch_analyze.py test > results\patch_analysis_test.txt
+python src\read_patched.py > results\read_patched_test.txt
 ```
 - Python 3.12 (tested on 3.12.10)
 
@@ -160,6 +175,17 @@ Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.
 | `src/opi_run.py` | step 6: score 1,500 OPI prompts | `results/opi_scores.csv`, `results/opi_heatmaps.npy` |
 | `src/auroc_opi.py` | step 7: OPI AUROC, CI, length/control, TPR@FPR | `results/auroc_opi.txt` |
 | `src/baselines_opi.py` | step 8: all-heads + random-heads baselines | `results/baselines_opi.txt` |
+| `src/filter_clean.py` | step 9: keep tasks the model can do without attack | `results/filter_clean.csv`, `results/filter_clean.txt` |
+| `src/asr_window.py` | step 10: keep attack strategies with 15–85% ASR | `results/asr_window.csv`, `results/asr_window.txt` |
+| `src/build_split.py` | step 11: build the dev and test prompts | `results/causal_split.csv` |
+| `src/head_means.py` | step 12: mean output of each head on clean dev prompts | `results/head_means.npy` |
+| `src/sweep.py` | step 13: ablation runs (dev, then test) | `results/sweep_dev.csv`, `results/sweep_test.csv` |
+| `src/pick_n.py` | step 14: choose n\* on dev | `results/pick_n_dev.txt` |
+| `src/analyze.py` | step 15: ablation effect, CI and label | `results/analyze_test.txt` |
+| `src/patch_run.py` | step 16: patching runs | `results/patch_test.csv` |
+| `src/patch_analyze.py` | step 17: patching effects, CIs and labels | `results/patch_analysis_test.txt` |
+| `src/read_outputs.py`, `src/read_patched.py` | step 18: exploratory output reads | `results/read_outputs_test.txt`, `results/read_patched_test.txt` |
+| `src/pick_heads.py`, `src/ablate.py`, `src/patch.py`, `src/pairs.py` | shared: head sets, ablation hook, patching hook, clean/attacked pairs | — |
 | `src/load_check.py`, `src/attn_check.py`, `src/diag_spans.py`, `src/opi_smoke.py` | dev sanity checks, not needed to reproduce | printed (`results/opi_smoke_D4.txt` is a saved copy of the D4 smoke output) |
 
 `notes/` holds the working log: code reading (D2), n-sweep (D3), deepset and OPI prep (D4), and every deviation from the original pipelines (`deviations.md`).
