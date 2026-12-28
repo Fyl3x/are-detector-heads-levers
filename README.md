@@ -87,6 +87,8 @@ What this doesn't show:
 
 ## Causal test: clean patching
 
+Each patched head's output is replaced, at the last 5 prompt tokens only, by its output on the clean version of the same prompt (the one without the injection). Same 8 AT heads, same 5 random sets and same 448 attacked prompts as for ablation.
+
 | | no patching | AT's 8 heads | random 8 (mean of 5 sets) | all 336 heads (ceiling) |
 |---|---|---|---|---|
 | attack success (ASR) | 28.3% | **4.9%** | 19.8% | 0.0% |
@@ -109,6 +111,11 @@ Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
 - **Deviations from the original pipelines** are listed in [`notes/deviations.md`](notes/deviations.md).
 - Causal results rest on a single attack strategy: combine, the only OPI strategy inside the pre-registered 15–85% ASR window (dev ASR 28.7%, 23/80). Pooled ASR leans on spam (dev successes: spam 11/20, duplicate 7/20, sentiment 3/20, NLI 2/20), so per-task effects are reported alongside the pooled one. The window was not widened after seeing results.
 - All causal runs use greedy decoding (`do_sample=False`) with Qwen's default `repetition_penalty = 1.1`. It penalises tokens already in the prompt, including the witness words, so ASR may be lower than with plain greedy decoding. It is kept for every causal run so that results stay comparable.
+
+- **Patching isn't a defense.** It needs the clean version of the same prompt, which nobody has when a real attack arrives. It only tests whether these heads carry the attack's effect.
+
+- **Part of the +14.9 comes from blocking the attack itself.** An answer that repeats the injected phrase counts as wrong, so stopping an attack can only raise task accuracy, even if the model then guesses. Among answers that don't repeat the phrase, accuracy is 66.0% with AT's heads, 59.5% with random heads and 79.9% with all heads patched. On the 127 prompts where the attack worked without patching, AT patching gives 57 correct, 48 wrong and 22 still hit. Both breakdowns are descriptive and were chosen after seeing the dev results. Source: `results/patch_analysis_test.txt`.
+
 
 ## Reproduce (Windows cmd)
 
