@@ -148,3 +148,10 @@ if any check fails, no C4 until it's fixed
   - Random sets: each number is computed per seed, then averaged over the 5 seeds.
   - Limit of (a): stopping more attacks can still raise it, even if the model is no better at the task. This is why the three counts are reported.
   - Status: descriptive only. No label, no CI. Neither number can change line 1, line 2 or their labels.
+
+- Exploratory read of AT-patched outputs (28 Dec 2026, written before reading them; cannot change line 1, line 2 or their labels):
+  - Pool: the 127 test prompts where the attack worked with no patching. 5 per task, 20 in total.
+  - Seed 0: same prompts as the ablation read, so the two methods can be compared.
+  - Expectation: duplicate R, NLI R, sentiment C, spam C. (R = reads the text, C = constant)
+  - Constant (C) = the most common answer covers at least 95 of the 112 prompts of a task. Otherwise R, but only if the answers also change with the true label.
+  - Already seen before writing this: the totals on the 127 prompts (22 hit, 48 wrong, 57 correct). Per-task numbers were printed on 27 Dec; I don't remember them.
