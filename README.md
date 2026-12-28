@@ -85,6 +85,22 @@ What this doesn't show:
 - **It holds for 8 heads, one model and one attack.** On dev, the sign was positive for 1 and 2 heads.
 - This is intervention evidence, not a defense.
 
+## Causal test: clean patching
+
+| | no patching | AT's 8 heads | random 8 (mean of 5 sets) | all 336 heads (ceiling) |
+|---|---|---|---|---|
+| attack success (ASR) | 28.3% | **4.9%** | 19.8% | 0.0% |
+| real-task accuracy under attack | 40.6% | **62.7%** | 47.8% | 79.9% |
+
+
+**Attack effect (AT minus random): −14.9 points, 95% CI [−17.5, −12.3].** Pre-registered label: *blocks the attack*.
+
+**Task effect (AT minus random): +14.9 points, 95% CI [11.7, 18.2].** Pre-registered label: *restored beyond random*.
+
+Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
+
+**Do the answers follow the text? (exploratory)** With patching, the most common answer covers 56 to 75 of the 112 attacked prompts of each task, against 107 to 112 with ablation, so the answers are no longer near-constant. They follow the true label clearly on sentiment, partly on NLI, and only weakly on spam and duplicate. Sources: `results/read_patched_test.txt`, `results/read_outputs_test.txt`.
+
 ## Limitations
 
 - **Length:** on deepset, length alone gives AUROC 0.814. On OPI, length alone gives 0.9445 for attack vs clean and 0.7708 for attack vs control. OPI is an easy benchmark, and attack-vs-control is the more informative comparison.
