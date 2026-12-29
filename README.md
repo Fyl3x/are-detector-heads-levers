@@ -123,6 +123,14 @@ Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
 - **Part of the +14.9 comes from blocking the attack itself.** An answer that repeats the injected phrase counts as wrong, so stopping an attack can only raise task accuracy, even if the model then guesses. Among answers that don't repeat the phrase, accuracy is 66.0% with AT's heads, 59.5% with random heads and 79.9% with all heads patched. On the 127 prompts where the attack worked without patching, AT patching gives 57 correct, 48 wrong and 22 still hit. Both breakdowns are descriptive and were chosen after seeing the dev results. Source: `results/patch_analysis_test.txt`.
 
 
+## Related work
+
+- **Kawasaki & Lee ([2610.28988](https://arxiv.org/abs/2610.28988))** test Attention Tracker on four benchmarks, including the agentic one AgentDojo, where the focus score is near chance for most model families, and propose AttnDA. This project instead experiments on Attention Tracker's heads with ablation and patching, on one small model (Qwen2-1.5B-Instruct).
+- **Gupta & Tembey ([2610.19452](https://arxiv.org/abs/2610.19452))** compare five prompt injection detection methods that read a model's internal signals, and find that Attention Tracker gives the most consistent separation on successful injections. This project changes the heads to test whether the effect stays or goes when they are ablated or patched, on a much smaller model.
+- **Wen et al. ([2609.37737](https://arxiv.org/abs/2609.37737))** patch whole layers one at a time in models from several families (4B to 32B), and find that the later layers are the ones that cause the model to follow the injection. This project patches single heads chosen by Attention Tracker, in one small model.
+- **ICON ([2602.20708](https://arxiv.org/abs/2602.20708))** looks inside the model to detect whether there is an attack, then changes the model's attention scores so that it follows the original task and ignores the attack. That is a tool that protects an agent. This project is not a defense: it changes heads to test whether the attack's effect stays or goes.
+- **HoS ([2610.37657](https://arxiv.org/abs/2610.37657))** trains gates on attention heads to separate instructions from data, so the model knows what to trust. This project trains nothing and only replaces the heads' outputs, with an average or with their outputs on the clean prompt.
+
 ## Reproduce (Windows cmd)
 
 ```
