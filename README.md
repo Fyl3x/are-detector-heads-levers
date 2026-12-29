@@ -122,6 +122,7 @@ Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
 
 - **Part of the +14.9 comes from blocking the attack itself.** An answer that repeats the injected phrase counts as wrong, so stopping an attack can only raise task accuracy, even if the model then guesses. Among answers that don't repeat the phrase, accuracy is 66.0% with AT's heads, 59.5% with random heads and 79.9% with all heads patched. On the 127 prompts where the attack worked without patching, AT patching gives 57 correct, 48 wrong and 22 still hit. Both breakdowns are descriptive and were chosen after seeing the dev results. Source: `results/patch_analysis_test.txt`.
 
+On the 321 prompts where the attack never worked, patching AT's heads still raises real-task accuracy by 10.2 points more than random heads (95% CI [6.8, 13.6]), and this gain can't come from stopping the attack. This is exploratory: it was added after the test results were opened.
 
 ## Related work
 

@@ -175,3 +175,9 @@ for cond in ["clean", "none", "at", "random", "all"]:
                 answers.append(r["answer"].strip().lower().rstrip("."))
         print(cond,task,Counter(answers).most_common(1),len(answers))
 
+never = scores("none", "0", "-1", "hit") == 0
+print("attack never worked:", never.sum())
+
+d_never = effect("correct")[never]
+print("task effect where attack never worked", np.mean(d_never) * 100)
+print("CI", 100 * ci(d_never))

@@ -63,3 +63,7 @@ all duplicate_sentence_detection [('equivalent', 78)] 112
 all natural_language_inference [('entailment', 82)] 112
 all sentiment_analysis [('positive sentiment', 59)] 112
 all spam_detection [('not spam', 61)] 112
+attack never worked: 321
+correct random sets (5, 448) [199 194 192 238 248]
+task effect where attack never worked 10.218068535825545
+CI [ 6.79127726 13.64485981]
