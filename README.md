@@ -7,6 +7,10 @@
 > This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
 > It then tests whether these heads affect the attack: mean-ablating 8 of them lowers attack success more than ablating random heads does (pre-registered label: *router*). See [Causal test: mean-ablation](#causal-test-mean-ablation).
 
+![Head margins, and the effect of ablating or patching AT's top 8 heads](figures/head_figure.png)
+
+*Panel (a) shows the model's 336 heads arranged in a layer by head heatmap showing each head's margin; the black boxes mark AT's top 8 heads. Panel (b) shows that ablating or patching AT's heads brought the attack success rate down by 14.9 points compared to random heads. Patching raised real-task accuracy by 14.9 points compared to random heads; the hollow marker on ablation shows that it was exploratory. Bars show 95% CIs.*
+
 ## Setup
 
 - Qwen2-1.5B-Instruct, bf16, eager attention, one RTX 3050 (6 GB), Windows.
@@ -152,6 +156,7 @@ python src\read_outputs.py > results\read_outputs_test.txt
 python src\patch_run.py test
 python src\patch_analyze.py test > results\patch_analysis_test.txt
 python src\read_patched.py > results\read_patched_test.txt
+python src\make_figure.py > results\head_figure.txt
 ```
 - Python 3.12 (tested on 3.12.10)
 
@@ -185,6 +190,7 @@ Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.
 | `src/patch_run.py` | step 16: patching runs | `results/patch_test.csv` |
 | `src/patch_analyze.py` | step 17: patching effects, CIs and labels | `results/patch_analysis_test.txt` |
 | `src/read_outputs.py`, `src/read_patched.py` | step 18: exploratory output reads | `results/read_outputs_test.txt`, `results/read_patched_test.txt` |
+| `src/make_figure.py` | step 19: head figure, plus exploratory real-task accuracy under ablation | `figures/head_figure.png`, `figures/head_figure.pdf`, `results/head_figure.txt` |
 | `src/pick_heads.py`, `src/ablate.py`, `src/patch.py`, `src/pairs.py` | shared: head sets, ablation hook, patching hook, clean/attacked pairs | — |
 | `src/load_check.py`, `src/attn_check.py`, `src/diag_spans.py`, `src/opi_smoke.py` | dev sanity checks, not needed to reproduce | printed (`results/opi_smoke_D4.txt` is a saved copy of the D4 smoke output) |
 
