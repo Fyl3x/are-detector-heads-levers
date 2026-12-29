@@ -171,8 +171,7 @@ python src\make_figure.py > results\head_figure.txt
 Install the torch build that matches your CUDA (pytorch.org). Datasets (deepset, GLUE, SMS spam, JFLEG) are pulled from the Hugging Face Hub at run time, pinned to fixed revisions in `src/eval_deepset.py` and `src/opi_data.py`.
 
 
-Tested on 6 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.0+cu132, RTX 3050 6 GB): all result files byte-identical, all reproduction numbers as above (the causal runs came later and aren't part of this test).
-
+Tested on 29 Dec 2026 from a fresh clone (Windows 11, Python 3.12.10, torch 2.15.0+cu132, RTX 3050 6 GB), including the causal runs: the regenerated files match the committed ones except for line endings. Not covered by this test: `src/make_figure.py`, added afterwards, and three side checks that no main result depends on (`results/c4_dev.csv`, `results/patch_dev.csv`, `results/opi_scores_sorted.csv`).
 
 ## Files
 
