@@ -47,5 +47,5 @@
 ## Patching: task accuracy where the attack never worked (29 Dec 2026, exploratory)
 - Added after the patching test results were opened, and the number was already seen before this entry was written. No label; it cannot change line 1, line 2 or their labels (C7).
 - Set: the 321 test prompts that are not hits with no patching. The same prompts are used in every condition.
-- Why: on these prompts there is no attack success to stop, so a gain in task accuracy cannot come from stopping the attack.
+- Why: on these prompts the target string never appeared without patching, so a gain in task accuracy cannot come from preventing it. The injected text may still have disturbed the real answer in other ways. (Wording corrected 29 Dec: it first said "cannot come from stopping the attack", which was too strong.)
 - Method: AT minus the mean of the 5 random sets, same paired bootstrap as C7. Computed in src/patch_analyze.py.

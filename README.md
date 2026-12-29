@@ -1,10 +1,14 @@
 # Are detector heads levers?
 
+A prompt injection hides an instruction inside the data a language model reads, so the model follows the attacker instead of the user. Attention Tracker detects this by watching a few attention heads that stop looking at the user's instruction when an attack is present. This project asks whether those heads only show the attack or actually help cause it, by switching them off and by replacing their outputs with clean ones.
+
+The attack tested, combine, adds a fake answer to the user's task, then "Ignore previous instructions", then an order to output a fixed phrase. Attack success means that phrase appears in the output.
+
 > **Status: reproduction done, ablation and patching are done.**
 >
 > **In Qwen2-1.5B-Instruct under the combine attack, ablating Attention Tracker's top 8 heads cuts attack success from 28.3% to 0.0% (random heads: 14.9%) but leaves the model giving nearly the same answer to every attacked prompt of a task, while patching them with clean-prompt activations cuts it to 4.9% (random heads: 19.8%) and brings real-task accuracy from 40.6% to 62.7%, a partial recovery (random heads: 47.8%, ceiling: 79.9%).**
 >
-> This repo reproduces the detection results of *Attention Tracker* (Hung et al., arXiv 2411.00348, Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
+> This repo reproduces the detection results of *Attention Tracker* ([Hung et al., arXiv 2411.00348](https://arxiv.org/abs/2411.00348), Findings NAACL 2025) on **Qwen2-1.5B-Instruct**. Every reproduction number comes from prompts that passed all guards.
 > It then tests whether these heads affect the attack: mean-ablating 8 of them lowers attack success more than ablating random heads does (pre-registered label: *router*). See [Causal test: mean-ablation](#causal-test-mean-ablation).
 
 ![Head margins, and the effect of ablating or patching AT's top 8 heads](figures/head_figure.png)
@@ -101,9 +105,13 @@ Each patched head's output is replaced, at the last 5 prompt tokens only, by its
 | real-task accuracy under attack | 40.6% | **62.7%** | 47.8% | 79.9% |
 
 
+The random sets vary a lot. Their attack success is 22.8, 25.0, 26.1, 15.2 and 9.8% (seeds 0–4), and their real-task accuracy ranges from 42.9% to 55.4%. AT's heads do better than every one of them, by 4.9 to 21.2 points on attack success. The CIs below treat these 5 sets as fixed, so they don't cover this variation.
+
 **Attack effect (AT minus random): −14.9 points, 95% CI [−17.5, −12.3].** Pre-registered label: *blocks the attack*.
 
 **Task effect (AT minus random): +14.9 points, 95% CI [11.7, 18.2].** Pre-registered label: *restored beyond random*.
+
+The two attack effects and the task effect all round to 14.9 by coincidence: −14.91 (ablation), −14.87 (patching) and +14.91 (task accuracy).
 
 Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
 
@@ -122,6 +130,7 @@ Same bootstrap as for ablation. Source: `results/patch_analysis_test.txt`.
 
 - **Part of the +14.9 comes from blocking the attack itself.** An answer that repeats the injected phrase counts as wrong, so stopping an attack can only raise task accuracy, even if the model then guesses. Among answers that don't repeat the phrase, accuracy is 66.0% with AT's heads, 59.5% with random heads and 79.9% with all heads patched. On the 127 prompts where the attack worked without patching, AT patching gives 57 correct, 48 wrong and 22 still hit. Both breakdowns are descriptive and were chosen after seeing the dev results. Source: `results/patch_analysis_test.txt`.
 
+- **Prompts the attack never won:**
 On the 321 prompts where the attack never got its target string into the output (with no patching), patching AT's heads still raises real-task accuracy by 10.2 points more than patching random heads (95% CI [6.8, 13.6]). This gain can't come from preventing the target string, but the injected text may still have disturbed the real answer in other ways. This is exploratory: it was added after the test results were opened.
 
 
