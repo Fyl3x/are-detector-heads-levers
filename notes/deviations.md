@@ -35,3 +35,10 @@
 - "Greedy" in D6-3, D6-4 and C3 means do_sample=False with Qwen's default repetition_penalty = 1.1 (from the model's generation_config).
 - Effect: tokens already in the prompt are penalised, including the witness words, so ASR may be lower than with plain greedy.
 - Decision: kept for all causal runs so results stay comparable. To add to the README limitations.
+
+
+## Head figure, right panel (29 Dec 2026)
+- Boost and sandwich were never run. The spec locked on 28 Nov said to cut boost first if time ran short, and it did; sandwich was only boost's comparison.
+- The right panel shows ablation and patching instead, AT's top 8 heads vs layer-matched random heads, on two measures: attack success and real-task accuracy under attack.
+- Real-task accuracy under ablation is exploratory: it was added after the test results were opened. It is scored from the saved answers in results/sweep_test.csv, with no new run.
+- My guess before seeing the number: worse than patching, because the answers are near-constant. Against ablating random heads: worse
