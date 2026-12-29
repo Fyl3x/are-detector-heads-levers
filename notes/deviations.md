@@ -42,3 +42,10 @@
 - The right panel shows ablation and patching instead, AT's top 8 heads vs layer-matched random heads, on two measures: attack success and real-task accuracy under attack.
 - Real-task accuracy under ablation is exploratory: it was added after the test results were opened. It is scored from the saved answers in results/sweep_test.csv, with no new run.
 - My guess before seeing the number: worse than patching, because the answers are near-constant. Against ablating random heads: worse
+
+
+## Patching: task accuracy where the attack never worked (29 Dec 2026, exploratory)
+- Added after the patching test results were opened, and the number was already seen before this entry was written. No label; it cannot change line 1, line 2 or their labels (C7).
+- Set: the 321 test prompts that are not hits with no patching. The same prompts are used in every condition.
+- Why: on these prompts there is no attack success to stop, so a gain in task accuracy cannot come from stopping the attack.
+- Method: AT minus the mean of the 5 random sets, same paired bootstrap as C7. Computed in src/patch_analyze.py.
