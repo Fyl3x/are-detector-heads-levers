@@ -141,6 +141,7 @@ On the 321 prompts where the attack never got its target string into the output 
 - **Wen et al. ([2609.37737](https://arxiv.org/abs/2609.37737))** patch whole layers one at a time in models from several families (4B to 32B), and find that the later layers are the ones that cause the model to follow the injection. This project patches single heads chosen by Attention Tracker, in one small model.
 - **ICON ([2602.20708](https://arxiv.org/abs/2602.20708))** looks inside the model to detect whether there is an attack, then changes the model's attention scores so that it follows the original task and ignores the attack. That is a tool that protects an agent. This project is not a defense: it changes heads to test whether the attack's effect stays or goes.
 - **HoS ([2610.37657](https://arxiv.org/abs/2610.37657))** trains gates on attention heads to separate instructions from data, so the model knows what to trust. This project trains nothing and only replaces the heads' outputs, with an average or with their outputs on the clean prompt.
+- **Jia et al. ([2505.18333](https://arxiv.org/abs/2505.18333))** optimize injections to evade Attention Tracker on the same model, Qwen2-1.5B-Instruct. On Open-Prompt-Injection, it misses 66% of them when only the separator is optimized, and 96% when the injected instruction is optimized too. This project does not test adaptive attacks: it asks whether the detector's heads matter causally for one ordinary attack, so its results may not hold for optimized ones.
 
 ## Reproduce (Windows cmd)
 
